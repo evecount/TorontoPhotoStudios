@@ -1,4 +1,4 @@
 import { config } from 'dotenv';
 config();
 
-import '@/ai/flows/generate-custom-packing-list.ts';
+import '@/ai/flows/generate-trip-plan.ts';

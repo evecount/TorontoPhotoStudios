@@ -1,26 +1,24 @@
 "use server";
 
-import { generateCustomPackingList, GenerateCustomPackingListInput } from "@/ai/flows/generate-custom-packing-list";
+import { generateTripPlan, GenerateTripPlanInput } from "@/ai/flows/generate-trip-plan";
 import { z } from "zod";
 
-const packingListSchema = z.object({
-  tripType: z.enum(['single', 'couple', 'family']),
-  destination: z.string().min(3, "Destination must be at least 3 characters long."),
-  duration: z.coerce.number().int().positive("Duration must be a positive number of days."),
+const tripPlanSchema = z.object({
+  tripDescription: z.string().min(20, "Please provide a more detailed description of your desired trip."),
 });
 
 export type FormState = {
   message: string;
-  packingList?: string;
+  tripPlan?: string;
   fields?: Record<string, string>;
   issues?: string[];
 };
 
-export async function getPackingList(
+export async function getTripPlan(
   prevState: FormState,
   formData: FormData
 ): Promise<FormState> {
-  const validatedFields = packingListSchema.safeParse(
+  const validatedFields = tripPlanSchema.safeParse(
     Object.fromEntries(formData.entries())
   );
 
@@ -34,15 +32,25 @@ export async function getPackingList(
   }
 
   try {
-    const result = await generateCustomPackingList(validatedFields.data as GenerateCustomPackingListInput);
+    const result = await generateTripPlan(validatedFields.data as GenerateTripPlanInput);
     
-    if (result && result.packingList) {
-      return { message: "success", packingList: result.packingList };
+    if (result && result.tripPlan) {
+      return { 
+        message: "success", 
+        tripPlan: result.tripPlan,
+        fields: validatedFields.data,
+      };
     } else {
-      return { message: "Failed to generate packing list. The AI model did not return a valid list." };
+      return { 
+        message: "Failed to generate trip plan. The AI model did not return a valid plan.",
+        fields: validatedFields.data,
+      };
     }
   } catch (error) {
     console.error(error);
-    return { message: "An unexpected error occurred while generating the packing list. Please try again later." };
+    return { 
+      message: "An unexpected error occurred while generating the trip plan. Please try again later.",
+      fields: validatedFields.data,
+    };
   }
 }

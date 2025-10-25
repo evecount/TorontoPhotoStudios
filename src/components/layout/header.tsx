@@ -24,7 +24,7 @@ const navLinks = [
   { href: '/stays', label: 'Stays' },
   { href: '/rvs', label: 'RVs' },
   { href: '/packages', label: 'Packages' },
-  { href: '/packing-list', label: 'Packing List' },
+  { href: '/packing-list', label: 'Trip Planner' },
   { href: '/faq', label: 'FAQ' },
 ];
 

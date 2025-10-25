@@ -3,7 +3,7 @@ import { PlaceHolderImages } from "@/lib/placeholder-images";
 import GeneratorForm from "@/components/packing-list/generator-form";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
-export default function PackingListPage() {
+export default function TripPlannerPage() {
   const heroImage = PlaceHolderImages.find((img) => img.id === 'packing-hero');
 
   return (
@@ -20,9 +20,9 @@ export default function PackingListPage() {
         )}
         <div className="absolute inset-0" />
         <div className="relative z-10 flex h-full flex-col items-center justify-center text-center text-white p-4">
-          <h1 className="font-headline text-4xl md:text-6xl font-bold">AI Packing List Generator</h1>
+          <h1 className="font-headline text-4xl md:text-6xl font-bold">AI Trip Planner</h1>
           <p className="mt-4 max-w-2xl text-lg md:text-xl text-primary-foreground/90">
-            Pack smarter, not harder. Get a personalized packing list for your Canadian adventure.
+            Describe your perfect Canadian wilderness adventure and let our AI create a custom plan for you.
           </p>
         </div>
       </section>
@@ -30,7 +30,7 @@ export default function PackingListPage() {
         <div className="container mx-auto px-4">
             <Card className="max-w-4xl mx-auto shadow-xl">
                 <CardHeader>
-                    <CardTitle className="font-headline text-2xl text-center">Create Your Custom Packing List</CardTitle>
+                    <CardTitle className="font-headline text-2xl text-center">Plan Your Adventure</CardTitle>
                 </CardHeader>
                 <CardContent>
                     <GeneratorForm />
