@@ -134,7 +134,7 @@ export default function Header() {
           ) : (
             <>
               <Button variant="ghost" asChild>
-                <Link href="/login">Contact</Link>
+                <Link href="/login">Login</Link>
               </Button>
               <Button asChild>
                 <Link href="/login">Book Now</Link>

@@ -28,7 +28,7 @@
     --chart-3: 141 20% 55%;
     --chart-4: 20 50% 70%;
     --chart-5: 141 15% 75%;
-    --radius: 0.5rem;
+    --radius: 1rem;
   }
  
   .dark {
@@ -65,5 +65,12 @@
   }
   body {
     @apply bg-background text-foreground;
+    font-size: 16px;
+  }
+
+  @screen md {
+    body {
+      font-size: 16px;
+    }
   }
 }
