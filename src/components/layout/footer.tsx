@@ -30,6 +30,7 @@ export default function Footer() {
             <h4 className="font-headline font-semibold">Partners</h4>
             <ul className="mt-4 space-y-2">
                 <li><Link href="/hosting" className="text-muted-foreground hover:text-primary">Become a host</Link></li>
+                <li><Link href="/partners" className="text-muted-foreground hover:text-primary">Partners & Sponsors</Link></li>
               <li><Link href="#" className="text-muted-foreground hover:text-primary">Terms & Conditions</Link></li>
               <li><Link href="#" className="text-muted-foreground hover:text-primary">Waivers</Link></li>
               <li><Link href="#" className="text-muted-foreground hover:text-primary">Liability Disclosure</Link></li>

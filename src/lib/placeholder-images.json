@@ -95,6 +95,18 @@
       "description": "A welcoming front porch of a cabin in the woods.",
       "imageUrl": "https://images.unsplash.com/photo-1621287933100-584b33f93025?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       "imageHint": "cabin porch"
+    },
+    {
+      "id": "partners-hero",
+      "description": "A group of diverse people working together in a workshop.",
+      "imageUrl": "https://images.unsplash.com/photo-1542744095-fcf48d80b4fd?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "imageHint": "team collaboration"
+    },
+    {
+      "id": "partners-community",
+      "description": "A farmers market scene with stalls of local produce.",
+      "imageUrl": "https://images.unsplash.com/photo-1567306226416-28f0efdc88ce?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "imageHint": "local market"
     }
   ]
 }
