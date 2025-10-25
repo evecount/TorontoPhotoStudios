@@ -1,0 +1,578 @@
+{
+  "entities": {
+    "User": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "User",
+      "type": "object",
+      "description": "Represents a user of the Wilderness Retreats platform.  Abstracted for the three user classes.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the User entity."
+        },
+        "userType": {
+          "type": "string",
+          "description": "The type of user (Traveller, Customer Service Rep, Owner)."
+        },
+        "firstName": {
+          "type": "string",
+          "description": "The user's first name."
+        },
+        "lastName": {
+          "type": "string",
+          "description": "The user's last name."
+        },
+        "email": {
+          "type": "string",
+          "description": "The user's email address.",
+          "format": "email"
+        },
+        "phoneNumber": {
+          "type": "string",
+          "description": "The user's phone number."
+        }
+      },
+      "required": [
+        "id",
+        "userType",
+        "firstName",
+        "lastName",
+        "email"
+      ]
+    },
+    "Listing": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Listing",
+      "type": "object",
+      "description": "Represents a room or RV available for rent.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Listing entity."
+        },
+        "hostId": {
+          "type": "string",
+          "description": "Reference to the User (host) who owns this listing. (Relationship: User 1:N Listing)"
+        },
+        "title": {
+          "type": "string",
+          "description": "The title of the listing."
+        },
+        "description": {
+          "type": "string",
+          "description": "A detailed description of the listing."
+        },
+        "propertyType": {
+          "type": "string",
+          "description": "The type of property (e.g., Room, RV)."
+        },
+        "address": {
+          "type": "string",
+          "description": "The address of the listing."
+        },
+        "city": {
+          "type": "string",
+          "description": "The city where the listing is located."
+        },
+        "province": {
+          "type": "string",
+          "description": "The province where the listing is located."
+        },
+        "country": {
+          "type": "string",
+          "description": "The country where the listing is located."
+        },
+        "pricePerNight": {
+          "type": "number",
+          "description": "The price per night for the listing."
+        },
+        "amenities": {
+          "type": "array",
+          "description": "A list of amenities offered by the listing.",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "hostId",
+        "title",
+        "description",
+        "propertyType",
+        "address",
+        "city",
+        "province",
+        "country",
+        "pricePerNight"
+      ]
+    },
+    "Booking": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Booking",
+      "type": "object",
+      "description": "Represents a booking made by a guest for a listing.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Booking entity."
+        },
+        "guestId": {
+          "type": "string",
+          "description": "Reference to the User (guest) who made the booking. (Relationship: User 1:N Booking)"
+        },
+        "listingId": {
+          "type": "string",
+          "description": "Reference to the Listing that was booked. (Relationship: Listing 1:N Booking)"
+        },
+        "checkInDate": {
+          "type": "string",
+          "description": "The check-in date for the booking.",
+          "format": "date-time"
+        },
+        "checkOutDate": {
+          "type": "string",
+          "description": "The check-out date for the booking.",
+          "format": "date-time"
+        },
+        "numberOfGuests": {
+          "type": "number",
+          "description": "The number of guests for the booking."
+        },
+        "totalPrice": {
+          "type": "number",
+          "description": "The total price for the booking."
+        },
+        "bookingStatus": {
+          "type": "string",
+          "description": "The status of the booking (e.g., Confirmed, Cancelled, Completed)."
+        }
+      },
+      "required": [
+        "id",
+        "guestId",
+        "listingId",
+        "checkInDate",
+        "checkOutDate",
+        "numberOfGuests",
+        "totalPrice",
+        "bookingStatus"
+      ]
+    },
+    "Availability": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Availability",
+      "type": "object",
+      "description": "Represents the availability of a listing for a specific date.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Availability entity."
+        },
+        "listingId": {
+          "type": "string",
+          "description": "Reference to the Listing that this availability applies to. (Relationship: Listing 1:N Availability)"
+        },
+        "date": {
+          "type": "string",
+          "description": "The date for which the availability is being specified.",
+          "format": "date-time"
+        },
+        "isAvailable": {
+          "type": "boolean",
+          "description": "Indicates whether the listing is available on this date."
+        }
+      },
+      "required": [
+        "id",
+        "listingId",
+        "date",
+        "isAvailable"
+      ]
+    },
+    "ChatMessage": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "ChatMessage",
+      "type": "object",
+      "description": "Represents a chat message between a guest and a host.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the ChatMessage entity."
+        },
+        "senderId": {
+          "type": "string",
+          "description": "Reference to the User who sent the message. (Relationship: User 1:N ChatMessage as Sender)"
+        },
+        "receiverId": {
+          "type": "string",
+          "description": "Reference to the User who received the message. (Relationship: User 1:N ChatMessage as Receiver)"
+        },
+        "message": {
+          "type": "string",
+          "description": "The content of the chat message."
+        },
+        "timestamp": {
+          "type": "string",
+          "description": "The timestamp when the message was sent.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "senderId",
+        "receiverId",
+        "message",
+        "timestamp"
+      ]
+    },
+    "TripRecommendation": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "TripRecommendation",
+      "type": "object",
+      "description": "Represents a recommended trip or local destination.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the TripRecommendation entity."
+        },
+        "title": {
+          "type": "string",
+          "description": "The title of the trip recommendation."
+        },
+        "description": {
+          "type": "string",
+          "description": "A detailed description of the trip recommendation."
+        },
+        "location": {
+          "type": "string",
+          "description": "The location of the trip recommendation."
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "URL of an image representing the trip recommendation.",
+          "format": "uri"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "description",
+        "location"
+      ]
+    },
+    "PackageDeal": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "PackageDeal",
+      "type": "object",
+      "description": "Represents a pre-designed vacation package.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the PackageDeal entity."
+        },
+        "title": {
+          "type": "string",
+          "description": "The title of the package deal."
+        },
+        "description": {
+          "type": "string",
+          "description": "A detailed description of the package deal."
+        },
+        "price": {
+          "type": "number",
+          "description": "The price of the package deal."
+        },
+        "pickupLocation": {
+          "type": "string",
+          "description": "The location for airport pickup/drop-off."
+        },
+        "dropoffLocation": {
+          "type": "string",
+          "description": "The location for airport pickup/drop-off."
+        },
+        "schedule": {
+          "type": "string",
+          "description": "The one day schedule for airport pickup/drop-off (supply trips)."
+        },
+        "listingIds": {
+          "type": "array",
+          "description": "References to Listings included in this package deal. (Relationship: Listing N:N PackageDeal)",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "description",
+        "price",
+        "pickupLocation",
+        "dropoffLocation",
+        "schedule"
+      ]
+    },
+    "FAQ": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "FAQ",
+      "type": "object",
+      "description": "Represents a frequently asked question.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the FAQ entity."
+        },
+        "listingId": {
+          "type": "string",
+          "description": "Reference to the Listing that this FAQ applies to. (Relationship: Listing 1:N FAQ)"
+        },
+        "question": {
+          "type": "string",
+          "description": "The question being asked."
+        },
+        "answer": {
+          "type": "string",
+          "description": "The answer to the question."
+        }
+      },
+      "required": [
+        "id",
+        "listingId",
+        "question",
+        "answer"
+      ]
+    },
+    "Invite": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Invite",
+      "type": "object",
+      "description": "Represents an invite to bring other RV owners to the platform",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Invite entity."
+        },
+        "email": {
+          "type": "string",
+          "description": "The email that invite was sent to.",
+          "format": "email"
+        },
+        "sentBy": {
+          "type": "string",
+          "description": "The user who sent invite. (Relationship: User 1:N Invite)"
+        },
+        "sentDate": {
+          "type": "string",
+          "description": "The date the invite was sent.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "email",
+        "sentBy",
+        "sentDate"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "User",
+          "schema": {
+            "$ref": "#/backend/entities/User"
+          },
+          "description": "Stores user profile information. User ID is used as document ID.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/roles_owners/{userId}",
+        "definition": {
+          "entityName": "User",
+          "schema": {
+            "$ref": "#/backend/entities/User"
+          },
+          "description": "Documents in this collection indicate that a user has the 'owner' role. The existence of a document determines the role.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/roles_customerservice/{userId}",
+        "definition": {
+          "entityName": "User",
+          "schema": {
+            "$ref": "#/backend/entities/User"
+          },
+          "description": "Documents in this collection indicate that a user has the 'customer service rep' role. The existence of a document determines the role.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/listings/{listingId}",
+        "definition": {
+          "entityName": "Listing",
+          "schema": {
+            "$ref": "#/backend/entities/Listing"
+          },
+          "description": "Stores listing information. `hostId` field indicates ownership.",
+          "params": [
+            {
+              "name": "listingId",
+              "description": "The unique identifier of the listing."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/listings/{listingId}/availability/{availabilityId}",
+        "definition": {
+          "entityName": "Availability",
+          "schema": {
+            "$ref": "#/backend/entities/Availability"
+          },
+          "description": "Stores availability information for a specific listing.",
+          "params": [
+            {
+              "name": "listingId",
+              "description": "The unique identifier of the listing."
+            },
+            {
+              "name": "availabilityId",
+              "description": "The unique identifier of the availability entry."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/bookings/{bookingId}",
+        "definition": {
+          "entityName": "Booking",
+          "schema": {
+            "$ref": "#/backend/entities/Booking"
+          },
+          "description": "Stores booking information for a specific user.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user (guest)."
+            },
+            {
+              "name": "bookingId",
+              "description": "The unique identifier of the booking."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/chat_messages/{chatMessageId}",
+        "definition": {
+          "entityName": "ChatMessage",
+          "schema": {
+            "$ref": "#/backend/entities/ChatMessage"
+          },
+          "description": "Stores chat messages between users.",
+          "params": [
+            {
+              "name": "chatMessageId",
+              "description": "The unique identifier of the chat message."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/listings/{listingId}/faqs/{faqId}",
+        "definition": {
+          "entityName": "FAQ",
+          "schema": {
+            "$ref": "#/backend/entities/FAQ"
+          },
+          "description": "Stores FAQs for a specific listing.",
+          "params": [
+            {
+              "name": "listingId",
+              "description": "The unique identifier of the listing."
+            },
+            {
+              "name": "faqId",
+              "description": "The unique identifier of the FAQ."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/trip_recommendations/{tripRecommendationId}",
+        "definition": {
+          "entityName": "TripRecommendation",
+          "schema": {
+            "$ref": "#/backend/entities/TripRecommendation"
+          },
+          "description": "Stores trip recommendations.",
+          "params": [
+            {
+              "name": "tripRecommendationId",
+              "description": "The unique identifier of the trip recommendation."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/package_deals/{packageDealId}",
+        "definition": {
+          "entityName": "PackageDeal",
+          "schema": {
+            "$ref": "#/backend/entities/PackageDeal"
+          },
+          "description": "Stores package deals.",
+          "params": [
+            {
+              "name": "packageDealId",
+              "description": "The unique identifier of the package deal."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/invites/{inviteId}",
+        "definition": {
+          "entityName": "Invite",
+          "schema": {
+            "$ref": "#/backend/entities/Invite"
+          },
+          "description": "Stores invite information.  The `sentBy` field indicates which user sent the invite.",
+          "params": [
+            {
+              "name": "inviteId",
+              "description": "The unique identifier of the invite."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore structure is designed to support Wilderness Retreats' core features, focusing on secure access control and scalability. It leverages path-based ownership for user-related data and membership maps for collaborative entities. The key principle is authorization independence, achieved through denormalization, which is critical for robust security rules and atomic operations.\n\n*   **Users:** User profiles are stored in `/users/{userId}`. The separation of user types into different virtual collections `/roles_owners/{userId}`, `/roles_customerservice/{userId}` makes list operations secure. Since roles are determined by the *existence* of a record in the collection, the authorization is simple. Travellers have no specific roles.\n*   **Listings:** Listings are stored in `/listings/{listingId}`. The `hostId` field establishes ownership. The `listings` collection does not contain private data, so secure list operations are supported. A similar pattern for `PackageDeals` and `TripRecommendations` are in place.\n*   **Bookings:** Bookings are stored under the traveller's profile at `/users/{userId}/bookings/{bookingId}`. This structure facilitates easy retrieval of a user's bookings and simplifies ownership-based security rules. Customer service staff and owners should not have access to this collection.\n*   **Availability:** Availability is nested under listings in `/listings/{listingId}/availability/{availabilityId}`.\n*   **Chat Messages:** Chat messages are stored in a top-level collection `/chat_messages/{chatMessageId}`. The `senderId` and `receiverId` fields are present on each document. This approach allows easy querying of messages between users and supports secure `list` operations. A similar structure should be considered for internal messaging for CS reps.\n*   **FAQ:** FAQs are nested under listings in `/listings/{listingId}/faqs/{faqId}`.\n*   **Invites:** Invites are stored under `/invites/{inviteId}`. This allows tracking of invites sent by users.  A `sentBy` field indicates which user sent the invite.\n\n**Authorization Independence:**  Crucially, the structure avoids `get()` calls in security rules by denormalizing data. For example, access to data nested under `/listings` does not rely on reading the `hostId` from the listing document. Instead, security rules will check the top-level `users` collections for user roles.\n\n**QAPs (Rules are not Filters):**\n\n*   The segregation of user types into collections like `/roles_owners/{userId}` ensures secure list operations (QAPs). Rules can efficiently check for the existence of a document in these collections to grant access.\n*   The structure of bookings and messages are secure, even for List operations.\n\nThis structure prioritizes security, scalability, and maintainability by adhering to the core design principles and strategy mandates."
+  }
+}

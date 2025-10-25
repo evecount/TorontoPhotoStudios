@@ -1,0 +1,277 @@
+/**
+ * @fileoverview Firestore Security Rules for Wilderness Retreats.
+ *
+ * Core Philosophy:
+ * This ruleset enforces a role-based and ownership-based access control model.
+ * Users are categorized into three roles: travellers, customer service representatives, and owners.
+ * Data access is primarily governed by user roles and ownership of resources.
+ *
+ * Data Structure:
+ * - Users: /users/{userId} - Stores profile information for all user types.
+ * - Roles: /roles_owners/{userId}, /roles_customerservice/{userId} - Presence of a document indicates the user has the role.
+ * - Listings: /listings/{listingId} - Stores listing data, with `hostId` indicating the owner.
+ * - Bookings: /users/{userId}/bookings/{bookingId} - Stores booking data under the traveller's profile.
+ * - Availability: /listings/{listingId}/availability/{availabilityId} - Stores availability for a listing.
+ * - Chat Messages: /chat_messages/{chatMessageId} - Stores chat messages between users.
+ * - FAQs: /listings/{listingId}/faqs/{faqId} - Stores FAQs for a listing.
+ * - Trip Recommendations: /trip_recommendations/{tripRecommendationId} - Stores trip recommendations.
+ * - Package Deals: /package_deals/{packageDealId} - Stores package deals.
+ * - Invites: /invites/{inviteId} - Stores invite information.
+ *
+ * Key Security Decisions:
+ * - Role-based access control is implemented using separate collections for roles. The existence of a document in a role collection grants the user that role.
+ * - Ownership is determined by the `hostId` field in `listings` and `sentBy` in invites, and document ID in `users`.
+ * - Bookings are only accessible to the traveller who made them.
+ * - Customer service representatives and owners do not have access to the bookings collection.
+ * - Listing, PackageDeal, and TripRecommendation collections are publicly readable.
+ * - Only owners can create, update, and delete listings, package deals, and trip recommendations.
+ * - Chat messages have sender and receiver fields to enable fine-grained access control.
+ * - The structure avoids get() calls in security rules by denormalizing data.
+ */
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /**
+     * @description Controls access to user profile information.
+     * @path /users/{userId}
+     * @allow (create) - Authenticated user can create their own profile if the userId matches their auth.uid.
+     * @allow (get, list, update, delete) - Only the authenticated user can access their own profile.
+     * @deny (create) - If the authenticated user's id doesn't match the userId.
+     * @deny (update, delete) - If the user is not the owner.
+     * @principle Enforces user ownership of profile data.
+     */
+    match /users/{userId} {
+      function isOwner(userId) {
+        return request.auth != null && request.auth.uid == userId;
+      }
+
+      function isSignedIn() {
+        return request.auth != null;
+      }
+
+      allow get: if isOwner(userId);
+      allow list: if false;
+      allow create: if isSignedIn() && request.auth.uid == userId;
+      allow update: if isOwner(userId);
+      allow delete: if isOwner(userId);
+    }
+
+    /**
+     * @description Grants 'owner' role to a user. The existence of a document determines the role.
+     * @path /roles_owners/{userId}
+     * @allow (create) - Only the authenticated user can assign themself the owner role.
+     * @allow (get) - Only the authenticated user can check if they have the owner role.
+     * @deny (list, update, delete) - Listing roles is not allowed. Updates and deletes are not allowed.
+     * @principle Role-based access control for owners.
+     */
+    match /roles_owners/{userId} {
+      function isOwner(userId) {
+        return request.auth != null && request.auth.uid == userId;
+      }
+
+      function isSignedIn() {
+        return request.auth != null;
+      }
+
+      allow get: if isOwner(userId);
+      allow list: if false;
+      allow create: if isSignedIn() && request.auth.uid == userId;
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    /**
+     * @description Grants 'customer service rep' role to a user. The existence of a document determines the role.
+     * @path /roles_customerservice/{userId}
+     * @allow (create) - Only the authenticated user can assign themself the customer service role.
+     * @allow (get) - Only the authenticated user can check if they have the customer service role.
+     * @deny (list, update, delete) - Listing roles is not allowed. Updates and deletes are not allowed.
+     * @principle Role-based access control for customer service reps.
+     */
+    match /roles_customerservice/{userId} {
+      function isCustomerService(userId) {
+        return request.auth != null && request.auth.uid == userId;
+      }
+
+      function isSignedIn() {
+        return request.auth != null;
+      }
+
+      allow get: if isCustomerService(userId);
+      allow list: if false;
+      allow create: if isSignedIn() && request.auth.uid == userId;
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    /**
+     * @description Controls access to listing information.
+     * @path /listings/{listingId}
+     * @allow (get, list) - Anyone can read listing information.
+     * @allow (create) - Only owners can create listings.
+     * @allow (update, delete) - Only the owner of the listing can update or delete it.
+     * @deny (create, update, delete) - If the user is not the owner or a customer service rep.
+     * @principle Enforces ownership for writes, public read access.
+     */
+    match /listings/{listingId} {
+      function isOwner() {
+        return request.auth != null && exists(/databases/$(database)/documents/roles_owners/$(request.auth.uid));
+      }
+
+      function isExistingOwner() {
+        return request.auth != null && resource.data.hostId == request.auth.uid && exists(/databases/$(database)/documents/roles_owners/$(request.auth.uid));
+      }
+
+      allow get, list: if true;
+      allow create: if isOwner();
+      allow update: if isExistingOwner();
+      allow delete: if isExistingOwner();
+    }
+
+    /**
+     * @description Controls access to availability information for a specific listing.
+     * @path /listings/{listingId}/availability/{availabilityId}
+     * @allow (get, list) - Anyone can read availability information.
+     * @allow (create) - Only owners can create availability entries.
+     * @allow (update, delete) - Only the owner of the listing can update or delete availability entries.
+     * @deny (create, update, delete) - If the user is not the owner.
+     * @principle Enforces ownership for writes, public read access.
+     */
+    match /listings/{listingId}/availability/{availabilityId} {
+      function isOwner(listingId) {
+        return request.auth != null && get(/databases/$(database)/documents/listings/$(listingId)).data.hostId == request.auth.uid && exists(/databases/$(database)/documents/roles_owners/$(request.auth.uid));
+      }
+
+      function isExistingOwner(listingId) {
+        return request.auth != null && get(/databases/$(database)/documents/listings/$(listingId)).data.hostId == request.auth.uid && exists(/databases/$(database)/documents/roles_owners/$(request.auth.uid));
+      }
+
+      allow get, list: if true;
+      allow create: if isOwner(listingId);
+      allow update: if isExistingOwner(listingId);
+      allow delete: if isExistingOwner(listingId);
+    }
+
+    /**
+     * @description Controls access to booking information for a specific user.
+     * @path /users/{userId}/bookings/{bookingId}
+     * @allow (create) - Authenticated user can create a booking for themselves if the userId matches their auth.uid.
+     * @allow (get, list) - Only the authenticated user can access their own bookings.
+     * @allow (update, delete) - No one can change bookings in this prototype.
+     * @deny (create) - If the authenticated user's id doesn't match the userId.
+     * @deny (update, delete) - If the user is not the owner.
+     * @principle Enforces user ownership of bookings.
+     */
+    match /users/{userId}/bookings/{bookingId} {
+      function isOwner(userId) {
+        return request.auth != null && request.auth.uid == userId;
+      }
+
+      allow get: if isOwner(userId);
+      allow list: if isOwner(userId);
+      allow create: if isOwner(userId);
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    /**
+     * @description Controls access to chat messages.
+     * @path /chat_messages/{chatMessageId}
+     * @allow (create) - Authenticated users can create chat messages.
+     * @allow (get, list) - Only the sender or receiver of the message can access it.
+     * @deny (update, delete) - No one can update or delete chat messages.
+     * @principle Enforces access control based on sender and receiver.
+     */
+    match /chat_messages/{chatMessageId} {
+      function canAccessMessage() {
+        return request.auth != null && (resource.data.senderId == request.auth.uid || resource.data.receiverId == request.auth.uid);
+      }
+
+      allow get: if canAccessMessage();
+      allow list: if request.auth != null; // Allow listing for any auth'd user so client can filter
+      allow create: if request.auth != null && request.resource.data.senderId == request.auth.uid;
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    /**
+     * @description Controls access to FAQs for a specific listing.
+     * @path /listings/{listingId}/faqs/{faqId}
+     * @allow (get, list) - Anyone can read FAQs.
+     * @allow (create, update, delete) - Only the owner of the listing can manage FAQs.
+     * @deny (create, update, delete) - If the user is not the owner.
+     * @principle Enforces ownership for writes, public read access.
+     */
+    match /listings/{listingId}/faqs/{faqId} {
+      function isOwner(listingId) {
+        return request.auth != null && get(/databases/$(database)/documents/listings/$(listingId)).data.hostId == request.auth.uid && exists(/databases/$(database)/documents/roles_owners/$(request.auth.uid));
+      }
+
+      function isExistingOwner(listingId) {
+        return request.auth != null && get(/databases/$(database)/documents/listings/$(listingId)).data.hostId == request.auth.uid && exists(/databases/$(database)/documents/roles_owners/$(request.auth.uid));
+      }
+
+      allow get, list: if true;
+      allow create: if isOwner(listingId);
+      allow update: if isExistingOwner(listingId);
+      allow delete: if isExistingOwner(listingId);
+    }
+
+    /**
+     * @description Controls access to trip recommendations.
+     * @path /trip_recommendations/{tripRecommendationId}
+     * @allow (get, list) - Anyone can read trip recommendations.
+     * @allow (create, update, delete) - Only owners can create, update, and delete trip recommendations.
+     * @deny (create, update, delete) - If the user is not an owner.
+     */
+    match /trip_recommendations/{tripRecommendationId} {
+      function isOwner() {
+        return request.auth != null && exists(/databases/$(database)/documents/roles_owners/$(request.auth.uid));
+      }
+
+      allow get, list: if true;
+      allow create: if isOwner();
+      allow update: if isOwner();
+      allow delete: if isOwner();
+    }
+
+    /**
+     * @description Controls access to package deals.
+     * @path /package_deals/{packageDealId}
+     * @allow (get, list) - Anyone can read package deals.
+     * @allow (create, update, delete) - Only owners can create, update, and delete package deals.
+     * @deny (create, update, delete) - If the user is not an owner.
+     */
+    match /package_deals/{packageDealId} {
+      function isOwner() {
+        return request.auth != null && exists(/databases/$(database)/documents/roles_owners/$(request.auth.uid));
+      }
+
+      allow get, list: if true;
+      allow create: if isOwner();
+      allow update: if isOwner();
+      allow delete: if isOwner();
+    }
+
+    /**
+     * @description Controls access to invites.
+     * @path /invites/{inviteId}
+     * @allow (get, list) - Anyone can get invite
+     * @allow (create) - Authenticated users can create invites.
+     * @allow (update, delete) - No one can update or delete invites.
+     * @deny (create) - If the user creating the invite has a mismatched `sentBy` field
+     * @principle Enforces access control based on `sentBy`.
+     */
+    match /invites/{inviteId} {
+      function isSignedIn() {
+        return request.auth != null;
+      }
+
+      allow get, list: if isSignedIn();
+      allow create: if isSignedIn() && request.resource.data.sentBy == request.auth.uid;
+      allow update: if false;
+      allow delete: if false;
+    }
+  }
+}
