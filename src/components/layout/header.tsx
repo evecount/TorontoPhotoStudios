@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { Leaf, Menu, User as UserIcon, LogOut } from 'lucide-react';
+import { Camera, Menu, User as UserIcon, LogOut } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { usePathname } from 'next/navigation';
@@ -21,11 +21,10 @@ import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
 
 
 const navLinks = [
-  { href: '/stays', label: 'Stays' },
-  { href: '/rvs', label: 'RVs' },
-  { href: '/packages', label: 'Packages' },
-  { href: '/packing-list', label: 'Trip Planner' },
-  { href: '/faq', label: 'FAQ' },
+  { href: '/studios', label: 'Studios' },
+  { href: '/creators', label: 'Creators' },
+  { href: '/brands', label: 'For Brands' },
+  { href: '/planner', label: 'AI Planner' },
 ];
 
 export default function Header() {
@@ -56,8 +55,8 @@ export default function Header() {
       <div className="container flex h-14 items-center">
         <div className="mr-4 hidden md:flex">
           <Link href="/" className="mr-6 flex items-center space-x-2">
-            <Leaf className="h-6 w-6 text-primary" />
-            <span className="hidden font-bold sm:inline-block font-headline">Wilderness Retreats</span>
+            <Camera className="h-6 w-6 text-primary" />
+            <span className="hidden font-bold sm:inline-block font-headline">Toronto Photo Studios</span>
           </Link>
           <nav className="flex items-center space-x-6 text-sm font-medium">
             {navLinks.map((link) => (
@@ -79,8 +78,8 @@ export default function Header() {
           </SheetTrigger>
           <SheetContent side="left" className="pr-0">
             <Link href="/" className="flex items-center" onClick={() => setIsSheetOpen(false)}>
-              <Leaf className="h-6 w-6 text-primary" />
-              <span className="ml-2 font-bold font-headline">Wilderness Retreats</span>
+              <Camera className="h-6 w-6 text-primary" />
+              <span className="ml-2 font-bold font-headline">Toronto Photo Studios</span>
             </Link>
             <div className="my-4 h-px w-full bg-border" />
             <div className="flex flex-col space-y-4">
@@ -94,8 +93,8 @@ export default function Header() {
         {/* Mobile Logo */}
         <div className="flex flex-1 items-center justify-start whitespace-nowrap md:hidden">
           <Link href="/" className="flex items-center space-x-2">
-            <Leaf className="h-6 w-6 text-primary" />
-            <span className="font-bold font-headline">Wilderness Retreats</span>
+            <Camera className="h-6 w-6 text-primary" />
+            <span className="font-bold font-headline">Toronto Photo Studios</span>
           </Link>
         </div>
 
@@ -137,7 +136,7 @@ export default function Header() {
                 <Link href="/login">Login</Link>
               </Button>
               <Button asChild>
-                <Link href="/login">Book Now</Link>
+                <Link href="/login">Sign Up</Link>
               </Button>
             </>
           )}

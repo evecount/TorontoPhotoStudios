@@ -53,7 +53,7 @@ export default function LoginPage() {
             <CardHeader>
                 <CardTitle>Login</CardTitle>
                 <CardDescription>
-                Access your Wilderness Retreats account.
+                Access your Toronto Photo Studios account.
                 </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
@@ -76,7 +76,7 @@ export default function LoginPage() {
             <CardHeader>
                 <CardTitle>Sign Up</CardTitle>
                 <CardDescription>
-                Create your account to start your adventure.
+                Create your account to start collaborating.
                 </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">

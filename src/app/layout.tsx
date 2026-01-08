@@ -7,8 +7,8 @@ import Footer from '@/components/layout/footer';
 import { FirebaseClientProvider } from '@/firebase/client-provider';
 
 export const metadata: Metadata = {
-  title: 'Wilderness Retreats',
-  description: 'Book your escape to the Canadian wilderness. Rent rooms and RVs for a peaceful and happy trip to enjoy nature.',
+  title: 'Toronto Photo Studios',
+  description: 'AI-powered platform to connect creators with brands. Organize content plans and book shoots seamlessly.',
   icons: {
     icon: '/favicon.ico',
   },
