@@ -33,15 +33,15 @@ export default function AboutPage() {
       <section className="py-16 bg-background">
         <div className="container mx-auto px-4 max-w-4xl">
             <div className="prose prose-lg prose-invert mx-auto text-center">
-                 <h2 className="font-headline text-3xl md:text-4xl font-bold">The Future of Content Creation is Collaborative</h2>
+                 <h2 className="font-headline text-3xl md:text-4xl font-bold">From Studio Manager to Platform Founder</h2>
                 <p className="lead">
-                    Toronto Photo Studios isn't just a list of spaces; it's an intelligent ecosystem. We saw a gap between clients with brilliant ideas, creators with raw talent, and the perfect studios waiting to be discovered. Our platform is the bridge, powered by AI.
+                    This platform was born from first-hand experience. As a former photo studio manager in Toronto, I saw the same frustrations every day: talented creators struggling to find consistent work, amazing studios sitting empty, and clients spending countless hours trying to connect the dots for their projects.
                 </p>
                 <p>
-                    We are building the ultimate tool for end-to-end production. Clients can generate entire content plans, discover and book the right creators for the job, and schedule shoots—all in one place. Creators can find paid gigs, manage their bookings, and collaborate with top-tier clients without the typical friction.
+                    Toronto Photo Studios is our answer. It's an experiment in a new way of working, starting here in our home city. We believe we can create a model that eliminates the friction and automates the mundane, providing a powerful tool for our creative community to thrive.
                 </p>
                 <p>
-                    For those who need extra support, we offer full-service production to handle the logistics. Our mission is to eliminate barriers, automate the mundane, and provide the infrastructure for Toronto's creative community to thrive. This is where your next project begins.
+                    Our vision is to build the ultimate tool for end-to-end production. If this model proves successful in Toronto, we plan to expand. We're excited to have you on this journey with us. This is where your next project begins.
                 </p>
                  <Button asChild size="lg" className="mt-6">
                     <Link href="/planner">Plan with AI</Link>
