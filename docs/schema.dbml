@@ -1,60 +1,83 @@
-Table Users {
-  id string [primary key]
-  role string [note: 'Can be "creator", "brand", or "admin"']
-  email string
-  displayName string
-  photoUrl string
+//// --------------------------------------------------------------------------------
+//// DBML (Database Markup Language)
+////
+//// This file is a visual representation of the Firestore data model.
+//// You can use a tool like dbdiagram.io to visualize this schema.
+////
+//// Learn more about DBML here: https://dbml.org/docs
+//// --------------------------------------------------------------------------------
 
-  Note: 'Represents a user of the platform.'
+Project "Toronto Photo Studios" {
+  database_type: 'Firestore'
+  Note: 'This is a schema for the Toronto Photo Studios platform, outlining the main data collections and their relationships.'
 }
 
-Table Studios {
-  id string [primary key]
-  ownerId string [ref: > Users.id]
-  name string
+//// --------------------------------------------------------------------------------
+//// Table Definitions (Representing Firestore Collections)
+//// --------------------------------------------------------------------------------
+
+// Users collection
+Table User as "users" {
+  id string [pk, note: "User ID from Firebase Auth"]
+  role string [note: 'Enum: ["creator", "brand", "admin"]']
+  email string [unique, not null]
+  displayName string
+  photoUrl string [note: "URL to the user's profile picture"]
+  
+  Note: 'Stores basic information for all users.'
+}
+
+// Studios collection
+Table Studio as "studios" {
+  id string [pk]
+  ownerId string [ref: > User.id]
+  name string [not null]
   description string
-  address string
+  address string [not null]
   website string
   contactEmail string
-  pricePerDay number
+  pricePerDay number [not null]
   amenities string[]
   photos string[]
   capacity number
-
-  Note: 'Represents a photo studio available for booking. Owned by a User.'
+  
+  Note: 'Represents a physical photo studio that can be booked.'
 }
 
-Table CreatorProfiles {
-  userId string [primary key, ref: > Users.id]
-  headline string
+// CreatorProfiles collection
+Table CreatorProfile as "creator-profiles" {
+  userId string [pk, ref: > User.id]
+  headline string [not null]
   bio string
-  specialty string [note: 'e.g., Photographer, Videographer']
+  specialty string [not null, note: 'Enum: ["Photographer", "Videographer", "Director", "Producer", "Stylist", "Makeup Artist", "Art Director", "Set Designer"]']
   skills string[]
   portfolioUrl string
-  rate string
-
-  Note: 'A public profile for a creator, acting as their listing.'
+  rate string [note: 'e.g., per hour, per day']
+  
+  Note: 'Public-facing profiles for creators, acting as their "listing".'
 }
 
-Table BrandProfiles {
-  userId string [primary key, ref: > Users.id]
-  brandName string
+// BrandProfiles collection
+Table BrandProfile as "brand-profiles" {
+  userId string [pk, ref: > User.id]
+  brandName string [not null]
   brandWebsite string
   brandLogoUrl string
   about string
-
-  Note: 'A public profile for a brand.'
+  
+  Note: 'Public-facing profiles for brands.'
 }
 
-Table Gigs {
-  id string [primary key]
-  brandId string [ref: > Users.id]
-  title string
-  description string
+// Gigs collection
+Table Gig as "gigs" {
+  id string [pk]
+  brandId string [ref: > User.id, note: "The user ID of the brand who posted it"]
+  title string [not null]
+  description string [not null]
   deliverables string
-  budget number
+  budget number [not null]
   requiredSkills string[]
-  status string [note: 'open, in_progress, closed']
-
-  Note: 'A job posting by a brand.'
+  status string [not null, note: 'Enum: ["open", "in_progress", "closed"]']
+  
+  Note: 'A job posting by a brand to hire creators.'
 }

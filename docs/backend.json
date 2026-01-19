@@ -51,19 +51,44 @@
       "required": ["id", "ownerId", "name", "address", "pricePerDay"]
     },
     "CreatorProfile": {
-        "title": "Creator Profile",
-        "type": "object",
-        "description": "A public profile for a creator, acting as their 'listing'.",
-        "properties": {
-            "userId": { "type": "string", "description": "The ID of the user this profile belongs to." },
-            "headline": { "type": "string", "description": "A short, catchy headline for the creator." },
-            "bio": { "type": "string", "description": "The creator's biography." },
-            "specialty": { "type": "string", "enum": ["Photographer", "Videographer", "Makeup Artist", "Stylist", "Model"] },
-            "skills": { "type": "array", "items": { "type": "string" }, "description": "A list of the creator's skills." },
-            "portfolioUrl": { "type": "string", "format": "uri" },
-            "rate": { "type": "string", "description": "The creator's rate (e.g., per hour, per day, per project)." }
+      "title": "Creator Profile",
+      "type": "object",
+      "description": "A public profile for a creator, acting as their 'listing'. These are the producers, planners, and artists who execute creative projects.",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "The ID of the user this profile belongs to."
         },
-        "required": ["userId", "headline", "specialty"]
+        "headline": {
+          "type": "string",
+          "description": "A short, catchy headline for the creator."
+        },
+        "bio": { "type": "string", "description": "The creator's biography." },
+        "specialty": {
+          "type": "string",
+          "enum": [
+            "Photographer",
+            "Videographer",
+            "Director",
+            "Producer",
+            "Stylist",
+            "Makeup Artist",
+            "Art Director",
+            "Set Designer"
+          ]
+        },
+        "skills": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "A list of the creator's skills."
+        },
+        "portfolioUrl": { "type": "string", "format": "uri" },
+        "rate": {
+          "type": "string",
+          "description": "The creator's rate (e.g., per hour, per day, per project)."
+        }
+      },
+      "required": ["userId", "headline", "specialty"]
     },
     "BrandProfile": {
         "title": "Brand Profile",
