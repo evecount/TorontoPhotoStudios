@@ -33,6 +33,16 @@ service cloud.firestore {
       allow get, list: if true;
       allow create: if isSignedIn(); // Anyone signed in can create a studio listing
       allow update, delete: if isStudioOwner();
+
+      match /inquiries/{inquiryId} {
+        function isStudioOwner() {
+          let studioOwnerId = get(/databases/$(database)/documents/studios/$(studioId)).data.ownerId;
+          return request.auth != null && request.auth.uid == studioOwnerId;
+        }
+
+        allow create: if true;
+        allow read, list, update, delete: if isStudioOwner();
+      }
     }
 
     match /creator-profiles/{userId} {

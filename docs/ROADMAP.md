@@ -73,8 +73,9 @@ With the core CRM functionality in place, this phase layers in the AI-powered fe
 This phase looks further into the future, where the AI evolves from an assistant into an autonomous agent for both clients and studios.
 
 *   **Step 11: Introduce Studio-Side AI.**
-    *   Provide studios with their own AI agents that understand their calendar (via multiple, labeled calendar links), amenities, and pricing.
-    *   This AI could provide instant, automated quotes or answer preliminary questions from clients.
+    *   Provide studios with their own AI agents that understand their calendar (via the imported calendar links), amenities, and pricing.
+    *   This AI will power a "Guestbook" or public-facing chat on each studio's listing page, allowing visitors to ask questions and get instant answers without needing to contact the owner directly. This offloads the burden of repetitive inquiries, which is especially helpful for solo operators.
+    *   The AI could also provide instant, automated quotes or answer preliminary questions from clients on behalf of the studio.
 
 *   **Step 12: Enable AI-to-AI Negotiation.**
     *   Allow the client's AI Production Assistant to communicate directly with the studios' AIs.
@@ -83,4 +84,3 @@ This phase looks further into the future, where the AI evolves from an assistant
 *   **Step 13: Implement Autonomous Booking.**
     *   The final step is to empower the AI to complete the booking process.
     *   Once a match is confirmed, the AI would automatically generate calendar invites (iCal files) and block out time on the studio's schedule, making the booking process entirely autonomous.
-
