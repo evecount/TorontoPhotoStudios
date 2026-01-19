@@ -44,7 +44,7 @@ export default function AboutPage() {
                     I had to exit the industry I loved. But I was determined to return—not as a participant in a broken system, but as an architect of a new one. I went back to school, armed myself with technology, and began designing the permanent solution to these problems.
                 </p>
                 <p>
-                    Toronto Photo Studios is my answer. It's an experiment—and a completely free one—starting here at home, to see if we can build a better way to work. We're creating a model that automates the administrative grind and eliminates the friction, so that creators can focus on what they do best: creating.
+                    Toronto Photo Studios is my answer. It’s an invitation to join a grand experiment, and it's completely free. At its core, it’s an open directory where clients can find your studio and contact you directly—no sign-ups required just to browse. It’s a low-risk way to get more visibility. Our bigger vision is to build a model that automates the administrative grind entirely, so you can get back to what you love.
                 </p>
                  <Button asChild size="lg" className="mt-6">
                     <Link href="/planner">Plan with AI</Link>
