@@ -33,15 +33,18 @@ export default function AboutPage() {
       <section className="py-16 bg-background">
         <div className="container mx-auto px-4 max-w-4xl">
             <div className="prose prose-lg prose-invert mx-auto text-center">
-                 <h2 className="font-headline text-3xl md:text-4xl font-bold">From Studio Manager to Platform Founder</h2>
+                 <h2 className="font-headline text-3xl md:text-4xl font-bold">I've Been There.</h2>
                 <p className="lead">
-                    This platform was born from first-hand experience. As a former photo studio manager in Toronto, I saw the same frustrations every day: talented creators struggling to find consistent work, amazing studios sitting empty, and clients spending countless hours trying to connect the dots for their projects.
+                    This platform wasn't dreamed up in a boardroom. It was born from the front lines of Toronto's creative scene. As a former photo studio manager, I lived the daily frustrations that many of you know all too well.
                 </p>
                 <p>
-                    Toronto Photo Studios is our answer. It's an experiment in a new way of working, starting here in our home city. We believe we can create a model that eliminates the friction and automates the mundane, providing a powerful tool for our creative community to thrive.
+                    I saw talented creators scrambling for their next gig. I saw incredible studios sitting empty, their potential untapped. And I saw clients—agencies, brands, producers—spending countless hours just trying to connect the dots, managing a chaotic process of booking talent and space. I know these pains because I've lived them.
                 </p>
                 <p>
-                    Our vision is to build the ultimate tool for end-to-end production. If this model proves successful in Toronto, we plan to expand. We're excited to have you on this journey with us. This is where your next project begins.
+                    Toronto Photo Studios is my answer. It's an experiment, starting here at home, to see if we can build a better way to work. We're creating a model that automates the administrative grind and eliminates the friction, so that creators can focus on what they do best: creating.
+                </p>
+                <p>
+                    Our vision is to build the ultimate tool for end-to-end production. If this model proves successful in Toronto, we plan to expand. This is more than just a directory; it's the beginning of a smarter, more connected creative industry. Thank you for being a part of it.
                 </p>
                  <Button asChild size="lg" className="mt-6">
                     <Link href="/planner">Plan with AI</Link>
