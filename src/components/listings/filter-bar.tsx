@@ -13,11 +13,11 @@ import { Label } from '@/components/ui/label';
 interface FilterBarProps {
   dateRange: DateRange | undefined;
   onDateChange: (dateRange: DateRange | undefined) => void;
-  guests: number;
-  onGuestsChange: (guests: number) => void;
+  capacity: number;
+  onCapacityChange: (capacity: number) => void;
 }
 
-export default function FilterBar({ dateRange, onDateChange, guests, onGuestsChange }: FilterBarProps) {
+export default function FilterBar({ dateRange, onDateChange, capacity, onCapacityChange }: FilterBarProps) {
   return (
     <div className="flex flex-col md:flex-row items-center justify-center gap-4 p-4 rounded-lg bg-card border shadow-sm">
       <div className="flex-1 w-full md:w-auto">
@@ -61,17 +61,17 @@ export default function FilterBar({ dateRange, onDateChange, guests, onGuestsCha
       </div>
 
       <div className="w-full md:w-auto md:max-w-xs">
-        <Label htmlFor="guests" className="sr-only">Guests</Label>
+        <Label htmlFor="capacity" className="sr-only">Capacity</Label>
         <div className="relative">
           <Users className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <Input
-            id="guests"
+            id="capacity"
             type="number"
             min="1"
-            placeholder="Guests"
+            placeholder="Capacity"
             className="pl-9"
-            value={guests}
-            onChange={(e) => onGuestsChange(Math.max(1, parseInt(e.target.value) || 1))}
+            value={capacity}
+            onChange={(e) => onCapacityChange(Math.max(1, parseInt(e.target.value) || 1))}
           />
         </div>
       </div>
@@ -79,3 +79,5 @@ export default function FilterBar({ dateRange, onDateChange, guests, onGuestsCha
     </div>
   );
 }
+
+    

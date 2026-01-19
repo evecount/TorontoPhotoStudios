@@ -107,6 +107,54 @@
       "description": "A group of diverse creatives having a discussion in a bright meeting room.",
       "imageUrl": "https://images.unsplash.com/photo-1572021335469-31706a17aaef?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       "imageHint": "creative meeting"
+    },
+    {
+      "id": "studio-5-1",
+      "description": "A minimal photo studio with white walls, high ceilings, and a single statement chair.",
+      "imageUrl": "https://images.unsplash.com/photo-1567958451998-c11c9ca41088?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "imageHint": "minimalist studio"
+    },
+    {
+      "id": "studio-5-2",
+      "description": "A close up on a concrete floor texture in a modern studio.",
+      "imageUrl": "https://images.unsplash.com/photo-1629814352936-3a951474d2fe?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "imageHint": "concrete floor"
+    },
+    {
+      "id": "studio-6-1",
+      "description": "A large industrial warehouse space converted into a photo studio, with roller doors and high ceilings.",
+      "imageUrl": "https://images.unsplash.com/photo-1621245723467-b1c93a0d5c0e?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "imageHint": "industrial warehouse"
+    },
+    {
+      "id": "studio-6-2",
+      "description": "Metal beams and industrial details of a warehouse ceiling.",
+      "imageUrl": "https://images.unsplash.com/photo-1552072898-9508889419b6?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "imageHint": "metal beams"
+    },
+    {
+      "id": "studio-7-1",
+      "description": "A cozy studio with lifestyle props, plants, and soft furniture.",
+      "imageUrl": "https://images.unsplash.com/photo-1615875605825-5eb9bb5fea22?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "imageHint": "lifestyle studio"
+    },
+    {
+      "id": "studio-7-2",
+      "description": "A detail shot of a mid-century modern chair and a large plant.",
+      "imageUrl": "https://images.unsplash.com/photo-1592078615290-033ee584e267?q=80&w=1964&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "imageHint": "modern chair"
+    },
+    {
+      "id": "studio-8-1",
+      "description": "A rooftop studio space with a view of the Toronto skyline.",
+      "imageUrl": "https://images.unsplash.com/photo-1606561342230-d8d123a693f7?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "imageHint": "rooftop view"
+    },
+    {
+      "id": "studio-8-2",
+      "description": "Glass railings on a modern balcony overlooking a city.",
+      "imageUrl": "https://images.unsplash.com/photo-1583329437146-24a4843b71f6?q=80&w=1964&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "imageHint": "glass railing"
     }
   ]
 }

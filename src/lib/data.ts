@@ -48,6 +48,54 @@ export const listings: Listing[] = [
     maxGuests: 12,
     imageIds: ['rv-2-1', 'rv-2-2'],
     checkInInstructions: 'Studio access is directly from the street. The door will be unlocked for your booking time. The studio manager will be on-site to greet you.'
+  },
+  {
+    id: '5',
+    title: 'The Minimalist Downtown Spot',
+    type: 'Studio',
+    description: 'A clean, minimalist studio located in the downtown core. Perfect for product photography and clean, simple portraits. Features polished concrete floors and ample white space.',
+    pricePerNight: 400,
+    location: 'Downtown Core, Toronto',
+    amenities: ['Concrete Floors', 'White Walls', 'Wi-Fi', 'Styling Area', 'Freight Elevator'],
+    maxGuests: 6,
+    imageIds: ['studio-5-1', 'studio-5-2'],
+    checkInInstructions: 'Located on the 5th floor, suite 502. The building manager will provide access.'
+  },
+  {
+    id: '6',
+    title: 'Port Lands Industrial Space',
+    type: 'Studio',
+    description: 'A massive 3000 sq/ft industrial warehouse in the Port Lands, ideal for large-scale productions, music videos, and car photography. Features large bay doors for vehicle access.',
+    pricePerNight: 1200,
+    location: 'Port Lands, Toronto',
+    amenities: ['Vehicle Access', '3000 sq/ft', 'High Ceilings', 'Power Distribution', 'Parking'],
+    maxGuests: 25,
+    imageIds: ['studio-6-1', 'studio-6-2'],
+    checkInInstructions: 'Contact studio manager upon arrival for access to the compound. On-site parking is available.'
+  },
+  {
+    id: '7',
+    title: 'Parkdale Lifestyle & Daylight Studio',
+    type: 'Studio',
+    description: 'A beautifully decorated lifestyle studio in Parkdale, filled with trendy furniture, plants, and props. Ideal for content creators, lookbooks, and influencer campaigns.',
+    pricePerNight: 520,
+    location: 'Parkdale, Toronto',
+    amenities: ['Lifestyle Props', 'Natural Light', 'Vintage Furniture', 'Kitchen', 'Wi-Fi'],
+    maxGuests: 10,
+    imageIds: ['studio-7-1', 'studio-7-2'],
+    checkInInstructions: 'The studio is a ground floor unit. A lockbox with the key is located on the front door handle. Code is 7275.'
+  },
+  {
+    id: '8',
+    title: 'The Skyline Rooftop Studio',
+    type: 'Studio',
+    description: 'A unique rooftop studio offering unobstructed views of the Toronto skyline. Best for golden hour shoots, interviews, and capturing stunning cityscapes. Access is weather-dependent.',
+    pricePerNight: 950,
+    location: 'King West, Toronto',
+    amenities: ['Skyline View', 'Outdoor Space', 'Rooftop Access', 'Client Area', 'Wi-Fi'],
+    maxGuests: 12,
+    imageIds: ['studio-8-1', 'studio-8-2'],
+    checkInInstructions: 'Access through the main building lobby. Take the elevator to the penthouse level and follow signs for rooftop access. Host will meet you there.'
   }
 ];
 
@@ -126,3 +174,5 @@ export const faqs: FAQItem[] = [
     answer: 'Our airport pickup service, included in our packages, transports you from Calgary International Airport (YYC) to your accommodation or RV pickup point. It also includes a stop at a local supermarket for you to stock up on supplies for your trip.'
   }
 ];
+
+    
