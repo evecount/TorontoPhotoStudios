@@ -73,7 +73,7 @@ With the core CRM functionality in place, this phase layers in the AI-powered fe
 This phase looks further into the future, where the AI evolves from an assistant into an autonomous agent for both clients and studios.
 
 *   **Step 11: Introduce Studio-Side AI.**
-    *   Provide studios with their own AI agents that understand their calendar, amenities, and pricing.
+    *   Provide studios with their own AI agents that understand their calendar (via imported calendar links), amenities, and pricing.
     *   This AI could provide instant, automated quotes or answer preliminary questions from clients.
 
 *   **Step 12: Enable AI-to-AI Negotiation.**

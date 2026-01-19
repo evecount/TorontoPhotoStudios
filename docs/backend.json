@@ -46,7 +46,12 @@
         "pricePerDay": { "type": "number" },
         "amenities": { "type": "array", "items": { "type": "string" } },
         "photos": { "type": "array", "items": { "type": "string", "format": "uri" } },
-        "capacity": { "type": "number" }
+        "capacity": { "type": "number" },
+        "calendarUrl": {
+            "type": "string",
+            "format": "uri",
+            "description": "A URL to the studio's public calendar (e.g., iCal, Google Calendar) for checking availability."
+        }
       },
       "required": ["id", "ownerId", "name", "address", "pricePerDay"]
     },
