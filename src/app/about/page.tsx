@@ -25,7 +25,7 @@ export default function AboutPage() {
         <div className="relative z-10 flex h-full flex-col items-center justify-center text-center text-white p-4">
           <h1 className="font-headline text-4xl md:text-6xl font-bold">Our Manifesto</h1>
           <p className="mt-4 max-w-3xl text-lg md:text-xl text-primary-foreground/90">
-            Connecting Toronto's creative ecosystem. No barriers, no fees, just pure collaboration.
+            The AI-powered platform where brands and creators connect, plan, and produce incredible content.
           </p>
         </div>
       </section>
@@ -33,18 +33,18 @@ export default function AboutPage() {
       <section className="py-16 bg-background">
         <div className="container mx-auto px-4 max-w-4xl">
             <div className="prose prose-lg prose-invert mx-auto text-center">
-                 <h2 className="font-headline text-3xl md:text-4xl font-bold">A Project for the Community, by the Community</h2>
+                 <h2 className="font-headline text-3xl md:text-4xl font-bold">The Future of Content Creation is Collaborative</h2>
                 <p className="lead">
-                    Toronto Photo Studios was born from a simple idea: what if we could break down the barriers between creators, brands, and the spaces they need to bring their visions to life? What if we could build a tool for the community that was open, transparent, and powerful?
+                    Toronto Photo Studios isn't just a list of spaces; it's an intelligent ecosystem. We saw a gap between brands with brilliant ideas, creators with raw talent, and the perfect studios waiting to be discovered. Our platform is the bridge, powered by AI.
                 </p>
                 <p>
-                    We're not a middleman. We're a catalyst. Our platform is a directory, a discovery engine, and a planning tool all in one. We list studios with their direct contact information and websites because we believe in empowering direct relationships. No sign-up walls to see information, no booking fees.
+                    We are building the ultimate tool for end-to-end production. Brands can generate entire content plans, discover and book the right creators for the job, and schedule shoots—all in one place. Creators can find paid gigs, manage their bookings, and collaborate with top-tier brands without the typical friction.
                 </p>
                 <p>
-                    Our mission is to provide the infrastructure for creation. For brands to find the perfect space and talent. For creators to find their next gig. For studios to get discovered. And with AI-powered tools on the horizon, we'll soon help everyone understand what's trending in the Toronto creative scene, making it easier than ever to create relevant, impactful content.
+                    For those who need extra support, we offer full-service production to handle the logistics. Our mission is to eliminate barriers, automate the mundane, and provide the infrastructure for Toronto's creative community to thrive. This is where your next project begins.
                 </p>
                  <Button asChild size="lg" className="mt-6">
-                    <Link href="/studios">Explore the Studios</Link>
+                    <Link href="/planner">Plan with AI</Link>
                 </Button>
             </div>
         </div>
@@ -61,16 +61,25 @@ export default function AboutPage() {
                 <ShoppingBag className="h-12 w-12 text-primary"/>
                 <h3 className="font-headline mt-4 text-2xl font-semibold">For Brands</h3>
                 <p className="mt-2 text-muted-foreground">Use AI to build content plans and discover the perfect creators for your vision.</p>
+                <Button asChild variant="outline" className="mt-4">
+                    <Link href="/login">Post a Gig</Link>
+                </Button>
             </div>
              <div className="flex flex-col items-center p-6 rounded-lg">
                 <Camera className="h-12 w-12 text-primary"/>
                 <h3 className="font-headline mt-4 text-2xl font-semibold">For Creators</h3>
                 <p className="mt-2 text-muted-foreground">Find exciting gigs, manage your schedule, and collaborate with amazing brands.</p>
+                <Button asChild variant="outline" className="mt-4">
+                    <Link href="/login">Find Gigs</Link>
+                </Button>
             </div>
             <div className="flex flex-col items-center p-6 rounded-lg">
                 <Clapperboard className="h-12 w-12 text-primary"/>
-                <h3 className="font-headline mt-4 text-2xl font-semibold">For Studios</h3>
-                <p className="mt-2 text-muted-foreground">Get discovered by a city-wide network of creators and brands looking for spaces like yours.</p>
+                <h3 className="font-headline mt-4 text-2xl font-semibold">Production Services</h3>
+                <p className="mt-2 text-muted-foreground">Let us handle the logistics. We provide full-service production for a flawless shoot.</p>
+                 <Button asChild variant="outline" className="mt-4">
+                    <Link href="/services">Learn More</Link>
+                </Button>
             </div>
           </div>
         </div>
