@@ -17,29 +17,87 @@ import {
   TabsList,
   TabsTrigger,
 } from "@/components/ui/tabs"
-import { useAuth } from "@/firebase";
-import { initiateEmailSignIn, initiateEmailSignUp } from "@/firebase/non-blocking-login";
+import { useAuth, useFirestore } from "@/firebase";
+import { initiateEmailSignIn } from "@/firebase/non-blocking-login";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { createUserWithEmailAndPassword } from "firebase/auth";
+import { useToast } from "@/hooks/use-toast";
+import { doc, setDoc } from "firebase/firestore";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { errorEmitter } from "@/firebase/error-emitter";
+import { FirestorePermissionError } from "@/firebase/errors";
 
 
 export default function LoginPage() {
     const auth = useAuth();
+    const firestore = useFirestore();
     const router = useRouter();
+    const { toast } = useToast();
+
     const [loginEmail, setLoginEmail] = useState('');
     const [loginPassword, setLoginPassword] = useState('');
     const [signupEmail, setSignupEmail] = useState('');
     const [signupPassword, setSignupPassword] = useState('');
+    const [role, setRole] = useState('creator');
 
     const handleLogin = () => {
         initiateEmailSignIn(auth, loginEmail, loginPassword);
-        router.push('/');
+        router.push('/dashboard');
     };
 
-    const handleSignup = () => {
-        initiateEmailSignUp(auth, signupEmail, signupPassword);
-        router.push('/');
+    const handleSignup = async () => {
+        if (!signupEmail || !signupPassword) {
+            toast({
+                variant: "destructive",
+                title: "Error signing up.",
+                description: "Please provide both email and password.",
+            });
+            return;
+        }
+
+        try {
+            const userCredential = await createUserWithEmailAndPassword(auth, signupEmail, signupPassword);
+            const user = userCredential.user;
+
+            const userDocRef = doc(firestore, 'users', user.uid);
+            const profileData = {
+                id: user.uid,
+                role: role,
+                email: user.email,
+                displayName: user.email?.split('@')[0] || 'New User',
+                photoUrl: user.photoURL || '',
+            };
+
+            setDoc(userDocRef, profileData)
+                .catch(async (serverError) => {
+                    const permissionError = new FirestorePermissionError({
+                        path: userDocRef.path,
+                        operation: 'create',
+                        requestResourceData: profileData,
+                    });
+                    errorEmitter.emit('permission-error', permissionError);
+                    toast({
+                        variant: "destructive",
+                        title: "Uh oh! Something went wrong.",
+                        description: "Could not save your user profile.",
+                    });
+                });
+
+            toast({
+                title: "Welcome aboard!",
+                description: "Your account has been successfully created.",
+            });
+            router.push('/dashboard');
+        } catch (error: any) {
+            toast({
+                variant: "destructive",
+                title: "Error signing up.",
+                description: error.message,
+            });
+        }
     };
+
 
     return (
         <div className="container mx-auto py-20 flex justify-center">
@@ -80,6 +138,19 @@ export default function LoginPage() {
                 </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
+                <div className="space-y-2">
+                    <Label>I am a...</Label>
+                    <RadioGroup defaultValue="creator" value={role} onValueChange={setRole} className="flex space-x-4 pt-2">
+                        <div className="flex items-center space-x-2">
+                            <RadioGroupItem value="creator" id="creator" />
+                            <Label htmlFor="creator">Creator</Label>
+                        </div>
+                        <div className="flex items-center space-x-2">
+                            <RadioGroupItem value="brand" id="brand" />
+                            <Label htmlFor="brand">Brand</Label>
+                        </div>
+                    </RadioGroup>
+                </div>
                  <div className="space-y-2">
                     <Label htmlFor="signup-email">Email</Label>
                     <Input id="signup-email" type="email" placeholder="m@example.com" value={signupEmail} onChange={(e) => setSignupEmail(e.target.value)} />
