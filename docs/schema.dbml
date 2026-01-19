@@ -1,0 +1,117 @@
+//// -- Toronto Photo Studios DBML Schema --
+//// -- Level 1: Tables and Columns
+
+// Firestore collections are represented as tables.
+// The document ID is typically the primary key.
+
+Table users as "User" {
+  id string [pk, note: "Corresponds to Firebase Auth UID. Document ID for the collection /users/{userId}"]
+  role string [not null, note: "The primary role of the user. Can be 'creator', 'brand', or 'admin'"]
+  email string [unique, not null]
+  displayName string
+  photoUrl string [note: "URL for the user's profile picture."]
+  
+  Note: 'Represents a user of the platform.'
+}
+
+Table creator_profiles as "CreatorProfile" {
+  userId string [pk, note: "Corresponds to a user.id. Document ID for the collection /creator_profiles/{userId}"]
+  specialties string[] [note: "Areas of expertise, e.g., 'photographer', 'makeup_artist', 'model'"]
+  portfolio string[] [note: "An array of URIs to portfolio work."]
+  bio text [note: "A short biography of the creator."]
+  
+  Note: 'Detailed profile for a creator, linked to a User.'
+}
+
+Table brand_profiles as "BrandProfile" {
+  userId string [pk, note: "Corresponds to a user.id. Document ID for the collection /brand_profiles/{userId}"]
+  companyName string [not null]
+  website string [format: "uri"]
+  industry string [note: "e.g., Fashion, Beauty, Tech"]
+  
+  Note: 'Profile for a brand, linked to a User.'
+}
+
+Table studios as "Studio" {
+  id string [pk, note: "Document ID for the collection /studios/{studioId}"]
+  name string [not null]
+  description text
+  address string [not null]
+  pricePerHour number [not null]
+  amenities string[]
+  photos string[] [note: "An array of URIs for studio photos."]
+  
+  Note: 'Represents a photo studio available for booking.'
+}
+
+Table services as "Service" {
+  id string [pk, note: "Document ID for the collection /services/{serviceId}"]
+  creatorId string [not null, note: "Reference to the creator User ID."]
+  title string [not null]
+  description text
+  price number [not null]
+  
+  Note: 'Represents a service offered by a creator (e.g., makeup, styling).'
+}
+
+Table content_plans as "ContentPlan" {
+  id string [pk, note: "Document ID for the collection /content_plans/{planId}"]
+  brandId string [not null, note: "Reference to the brand User ID."]
+  brief text [not null, note: "The initial brief from the brand."]
+  generatedPlan text [not null, note: "The AI-generated schedule, shot list, and creative direction."]
+  suggestedCreators string[] [note: "Array of creator user IDs."]
+  suggestedStudios string[] [note: "Array of studio IDs."]
+  
+  Note: "An AI-generated plan for a brand's content shoot."
+}
+
+Table gigs as "Gig" {
+  id string [pk, note: "Document ID for the collection /gigs/{gigId}"]
+  brandId string [not null, note: "Reference to the brand User ID."]
+  creatorIds string[] [not null, note: "Array of creator user IDs participating in the gig."]
+  studioId string [note: "Reference to the studio ID for the shoot."]
+  serviceIds string[] [note: "Array of service IDs included in the gig."]
+  contentPlanId string [note: "Reference to the content plan for this gig."]
+  shootDate datetime [not null]
+  status string [not null, note: "e.g., 'pending', 'confirmed', 'completed', 'cancelled'"]
+
+  Note: 'Represents a scheduled shoot or project.'
+}
+
+//// -- Level 2: Relationships
+
+// One-to-One relationship. A user can have one creator profile.
+Ref: creator_profiles.userId - users.id
+
+// One-to-One relationship. A user can have one brand profile.
+Ref: brand_profiles.userId - users.id
+
+// One-to-Many relationship. A user (creator) can offer many services.
+Ref: services.creatorId > users.id
+
+// One-to-Many relationship. A user (brand) can have many content plans.
+Ref: content_plans.brandId > users.id
+
+// One-to-Many relationship. A user (brand) can have many gigs.
+Ref: gigs.brandId > users.id
+
+// Foreign key relationships for gigs
+Ref: gigs.studioId > studios.id
+Ref: gigs.contentPlanId > content_plans.id
+
+
+//// -- Level 3: Notes on Array-based Relationships
+// In Firestore, we often use arrays of IDs to represent many-to-many relationships.
+
+Note on "gigs.creatorIds" {
+  "This array contains references to `users.id`."
+}
+Note on "gigs.serviceIds" {
+  "This array contains references to `services.id`."
+}
+Note on "content_plans.suggestedCreators" {
+  "This array contains references to `users.id`."
+}
+Note on "content_plans.suggestedStudios" {
+  "This array contains references to `studios.id`."
+}
