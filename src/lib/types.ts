@@ -1,4 +1,4 @@
-export type ListingType = 'Room' | 'RV';
+export type ListingType = 'Room' | 'RV' | 'Studio';
 
 export interface Listing {
   id: string;

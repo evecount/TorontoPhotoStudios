@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import type { Listing } from '@/lib/types';
-import { Bed, Users, MapPin } from 'lucide-react';
+import { Users, MapPin, Camera } from 'lucide-react';
 
 interface ListingCardProps {
   listing: Listing;
@@ -25,7 +25,7 @@ export default function ListingCard({ listing }: ListingCardProps) {
               data-ai-hint={image.imageHint}
             />
           )}
-           <div className="absolute top-2 right-2 bg-background/80 text-foreground px-3 py-1 rounded-full text-sm font-semibold">${listing.pricePerNight}/night</div>
+           <div className="absolute top-2 right-2 bg-background/80 text-foreground px-3 py-1 rounded-full text-sm font-semibold">${listing.pricePerNight}/day</div>
         </div>
       </Link>
       <CardHeader>
@@ -45,10 +45,10 @@ export default function ListingCard({ listing }: ListingCardProps) {
       <CardFooter className="flex justify-between items-center text-sm text-muted-foreground border-t pt-4">
         <div className="flex items-center gap-1">
           <Users className="h-4 w-4" />
-          <span>{listing.maxGuests} Guests</span>
+          <span>{listing.maxGuests} Capacity</span>
         </div>
         <div className="flex items-center gap-1">
-          <Bed className="h-4 w-4" />
+          <Camera className="h-4 w-4" />
           <span>{listing.type}</span>
         </div>
       </CardFooter>

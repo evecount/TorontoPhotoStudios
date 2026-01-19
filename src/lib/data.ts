@@ -3,58 +3,55 @@ import type { Listing, Package, FAQItem } from './types';
 export const listings: Listing[] = [
   {
     id: '1',
-    title: 'Cozy Forest Cabin Room',
-    type: 'Room',
-    description: 'A charming room in a rustic log cabin, nestled deep in the woods. Perfect for solo adventurers or couples seeking tranquility. Enjoy the warmth of the wood stove and the stunning forest views from your window.',
-    pricePerNight: 120,
-    location: 'Banff, AB',
-    amenities: ['Queen Bed', 'Wi-Fi', 'Wood Stove', 'Shared Kitchen', 'Forest View'],
-    maxGuests: 2,
+    title: 'The Junction Creative Loft',
+    type: 'Studio',
+    description: 'A beautiful, open-concept loft studio in the heart of The Junction. Featuring exposed brick, 14-foot ceilings, and massive south-facing windows that provide amazing natural light all day.',
+    pricePerNight: 550,
+    location: 'The Junction, Toronto',
+    amenities: ['Natural Light', 'Exposed Brick', 'Wi-Fi', 'Makeup Station', 'Clothing Rack', 'Kitchenette'],
+    maxGuests: 10,
     imageIds: ['room-1-1', 'room-1-2'],
-    checkInInstructions: 'Check-in is after 3 PM. The key will be in the lockbox by the front door. The code is 1234. Please remove your shoes upon entry.'
+    checkInInstructions: 'Access via the red door on the laneway. Code for the lockbox is 5842. Studio is on the second floor.'
   },
   {
     id: '2',
-    title: 'Lakeside View Suite',
-    type: 'Room',
-    description: 'A spacious and modern suite with panoramic windows overlooking Lake Louise. Wake up to the serene beauty of the turquoise water and surrounding mountains. Features a private balcony and a luxurious king-sized bed.',
-    pricePerNight: 250,
-    location: 'Lake Louise, AB',
-    amenities: ['King Bed', 'Private Balcony', 'Lake View', 'Ensuite Bathroom', 'Mini-fridge'],
-    maxGuests: 2,
+    title: 'East End Cyclorama Studio',
+    type: 'Studio',
+    description: 'A fully-equipped professional photo studio in Leslieville. Features a large, pre-lit two-wall cyclorama, a full lighting grid, and a wide selection of backdrops and gear available for rent.',
+    pricePerNight: 750,
+    location: 'Leslieville, Toronto',
+    amenities: ['Cyclorama Wall', 'Lighting Grid', 'Grip Equipment', 'Sound System', 'Loading Dock', 'Parking'],
+    maxGuests: 15,
     imageIds: ['room-2-1', 'room-2-2'],
-    checkInInstructions: 'Proceed to the main lodge front desk for check-in between 4 PM and 9 PM. A valid ID is required. Our host, John, will welcome you.'
+    checkInInstructions: 'Please buzz at the main entrance. The studio manager will let you in and provide you with your access fob.'
   },
   {
     id: '3',
-    title: 'Modern Adventure RV',
-    type: 'RV',
-    description: 'Explore the Rockies in style with our 2023 Geo Pro RV. It\'s lightweight, easy to tow, and packed with all the modern conveniences you need for a comfortable trip. Ideal for couples or small families.',
-    pricePerNight: 180,
-    location: 'Calgary, AB',
-    amenities: ['Sleeps 3', 'Full Kitchen', 'Bathroom with Shower', 'Solar Panels', 'Bike Rack'],
-    maxGuests: 3,
+    title: 'Queen West Natural Light Studio',
+    type: 'Studio',
+    description: 'A bright and airy studio on Queen Street West with wall-to-wall windows. Perfect for fashion, portrait, and lifestyle photography. Includes a curated selection of props and furniture.',
+    pricePerNight: 450,
+    location: 'Queen West, Toronto',
+    amenities: ['Natural Light', 'Curated Props', 'Passenger Elevator', 'Hardwood Floors', 'Sonos Speaker'],
+    maxGuests: 8,
     imageIds: ['rv-1-1', 'rv-1-2'],
-    checkInInstructions: 'Pickup is at our Calgary location. Please bring your driver\'s license and proof of insurance. A full walkthrough will be provided. Pickup time is 2 PM.'
+    checkInInstructions: 'The studio is located on the 3rd floor. The elevator is down the main hall to your left. Use code 1989 for entry.'
   },
   {
     id: '4',
-    title: 'The Family Explorer RV',
-    type: 'RV',
-    description: 'A spacious and reliable RV perfect for family vacations. With bunk beds for the kids and a comfortable master bed for parents, everyone will have their own space. The large awning provides a great outdoor living area.',
-    pricePerNight: 220,
-    location: 'Calgary, AB',
-    amenities: ['Sleeps 6', 'Bunk Beds', 'Outdoor Awning', 'Full Kitchen', 'Generator'],
-    maxGuests: 6,
+    title: 'Liberty Village Production Hub',
+    type: 'Studio',
+    description: 'A versatile production space in Liberty Village suitable for both photo and video shoots. This ground-floor studio offers easy loading, high ceilings, and a green screen setup.',
+    pricePerNight: 680,
+    location: 'Liberty Village, Toronto',
+    amenities: ['Green Screen', 'High Ceilings', 'Ground Floor Access', 'Video Lighting', 'Client Lounge'],
+    maxGuests: 12,
     imageIds: ['rv-2-1', 'rv-2-2'],
-    checkInInstructions: 'Pickup is at our Calgary location. Please schedule your pickup time at least 24 hours in advance. A 1-hour orientation is required for all first-time renters.'
+    checkInInstructions: 'Studio access is directly from the street. The door will be unlocked for your booking time. The studio manager will be on-site to greet you.'
   }
 ];
 
 export const featuredListings = listings.slice(0, 4);
-
-export const roomListings = listings.filter(l => l.type === 'Room');
-export const rvListings = listings.filter(l => l.type === 'RV');
 
 export const packages: Package[] = [
   {
