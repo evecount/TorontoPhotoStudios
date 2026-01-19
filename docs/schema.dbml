@@ -1,63 +1,71 @@
-Project "Toronto Photo Studios" {
-  database_type: 'Firestore'
-  note: 'This is a schema for the Firestore database of the Toronto Photo Studios platform.'
-}
+// Database Markup Language for defining schemas.
+// Learn more: https://dbml.org/docs
 
-Table User as "users" {
-  id string [pk, note: "Firebase Auth UID"]
-  role string [note: "'creator', 'client', or 'admin'"]
-  email string [unique, not null]
+Table users {
+  id string [pk]
+  role string [note: '"creator", "client", or "admin"']
+  email string
   displayName string
   photoUrl string
 }
 
-Table Studio as "studios" {
+Table creator_profiles {
+  userId string [pk]
+  headline string
+  bio string
+  specialty string [note: '"Photographer", "Videographer", "Director", "Producer", "Stylist", "Makeup Artist", "Art Director", "Set Designer"']
+  skills string[]
+  portfolioUrl string
+  rate string
+}
+
+Table client_profiles {
+  userId string [pk]
+  clientName string
+  clientWebsite string
+  clientLogoUrl string
+  about string
+  Note: 'Client profiles are private and not publicly listable.'
+}
+
+Table visibility_grants {
+  grantedAt datetime
+  Note: 'This is a subcollection at /client-profiles/{userId}/visibleTo/{creatorId}. Represents a client granting a creator access to their profile.'
+}
+
+Table studios {
   id string [pk]
-  ownerId string [ref: > User.id]
+  ownerId string
   name string
   description string
   address string
   website string
   contactEmail string
   pricePerDay number
-  amenities array
-  photos array
+  amenities string[]
+  photos string[]
   capacity number
 }
 
-Table CreatorProfile as "creator_profiles" {
-  userId string [pk, ref: > User.id]
-  headline string
-  bio string
-  specialty string [note: "Enum: Photographer, Videographer, Director, Producer, etc."]
-  skills array
-  portfolioUrl string
-  rate string
-}
-
-Table ClientProfile as "client_profiles" {
-  userId string [pk, ref: > User.id]
-  clientName string
-  clientWebsite string
-  about string
-  clientLogoUrl string
-  note: "Client profiles are private and not publicly listable. Access is granted on a per-creator basis via the `visibleTo` sub-collection."
-}
-
-Table VisibilityGrant as "visibleTo" {
-    client_id string [pk, ref: > ClientProfile.userId]
-    creator_id string [pk, ref: > User.id]
-    grantedAt timestamp
-    note: "Sub-collection of ClientProfile. Represents a client granting a creator access to their profile."
-}
-
-Table Gig as "gigs" {
+Table gigs {
   id string [pk]
-  clientId string [ref: > User.id, note: "Refers to a user with the 'client' role"]
+  clientId string
   title string
   description string
   deliverables string
   budget number
-  requiredSkills array
-  status string [note: "'open', 'in_progress', 'closed'"]
+  requiredSkills string[]
+  status string [note: '"open", "in_progress", "closed"']
 }
+
+Table gig_broadcasts {
+    status string [note: '"sent", "viewed", "declined", "responded"']
+    responseMessage string
+    sentAt datetime
+    Note: 'This is a subcollection at /gigs/{gigId}/broadcasts/{studioId}. Tracks a gig sent to a specific studio.'
+}
+
+Ref: users.id < creator_profiles.userId [note: 'A creator user has one profile.']
+Ref: users.id < client_profiles.userId [note: 'A client user has one profile.']
+Ref: users.id < studios.ownerId [note: 'A user can own multiple studios.']
+Ref: users.id < gigs.clientId [note: 'A client user can post multiple gigs.']

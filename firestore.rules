@@ -60,12 +60,37 @@ service cloud.firestore {
 
     match /gigs/{gigId} {
         function isGigOwner() {
+            // For reads/updates, checks existing resource.
             return request.auth != null && request.auth.uid == resource.data.clientId;
         }
+        function isNewGigOwner() {
+            // For create, checks incoming resource.
+            return request.auth != null && request.auth.uid == request.resource.data.clientId;
+        }
 
-        allow get, list: if true;
-        allow create: if isSignedIn() && isClient(request.auth.uid);
+        allow get, list: if true; // Gigs are public listings.
+        allow create: if isSignedIn() && isClient(request.auth.uid) && isNewGigOwner();
         allow update, delete: if isGigOwner();
+
+        match /broadcasts/{studioId} {
+          function getGigClientId() {
+            return get(/databases/$(database)/documents/gigs/$(gigId)).data.clientId;
+          }
+
+          function isGigClient() {
+            return request.auth.uid == getGigClientId();
+          }
+
+          function isStudioOwner() {
+            let studioOwnerId = get(/databases/$(database)/documents/studios/$(studioId)).data.ownerId;
+            return request.auth.uid == studioOwnerId;
+          }
+
+          allow create: if isGigClient();
+          allow read: if isGigClient() || isStudioOwner();
+          allow update: if isStudioOwner();
+          allow delete: if isGigClient();
+        }
     }
   }
 }

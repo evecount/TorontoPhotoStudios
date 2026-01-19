@@ -131,6 +131,28 @@
         }
       },
       "required": ["grantedAt"]
+    },
+    "GigBroadcast": {
+      "title": "Gig Broadcast",
+      "type": "object",
+      "description": "Represents a gig being sent to a specific studio, and tracks the response.",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["sent", "viewed", "declined", "responded"],
+          "description": "The status of the broadcast to this studio."
+        },
+        "responseMessage": {
+            "type": "string",
+            "description": "The studio's response message, if they choose to respond."
+        },
+        "sentAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp of when the broadcast was sent."
+        }
+      },
+      "required": ["status", "sentAt"]
     }
   },
   "auth": {
@@ -161,6 +183,10 @@
       {
         "path": "/gigs/{gigId}",
         "definition": { "schema": { "$ref": "#/entities/Gig" } }
+      },
+      {
+        "path": "/gigs/{gigId}/broadcasts/{studioId}",
+        "definition": { "schema": { "$ref": "#/entities/GigBroadcast" } }
       }
     ]
   }
