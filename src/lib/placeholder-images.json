@@ -13,72 +13,6 @@
       "imageHint": "creative team meeting"
     },
     {
-      "id": "room-1-1",
-      "description": "A warm photo studio in a warehouse with brick walls and large windows.",
-      "imageUrl": "https://images.unsplash.com/photo-1611606063065-ee7946f0b343?q=80&w=1935&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-      "imageHint": "warehouse studio"
-    },
-    {
-      "id": "room-1-2",
-      "description": "Detail shot of a brick wall and wooden beams in a loft studio.",
-      "imageUrl": "https://images.unsplash.com/photo-1596205263597-2eda7603399b?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-      "imageHint": "brick beam"
-    },
-    {
-      "id": "room-2-1",
-      "description": "A professional studio with a large white cyclorama wall and lighting setup.",
-      "imageUrl": "https://images.unsplash.com/photo-1621947082239-2a41c1a4b4b2?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-      "imageHint": "cove studio"
-    },
-    {
-      "id": "room-2-2",
-      "description": "A clean, empty studio space with white walls and concrete floors, ready for a shoot.",
-      "imageUrl": "https://images.unsplash.com/photo-1583343463238-f8054c2fe278?q=80&w=1964&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-      "imageHint": "empty studio"
-    },
-    {
-      "id": "rv-1-1",
-      "description": "A creative studio space with props and a seamless paper background.",
-      "imageUrl": "https://images.unsplash.com/photo-1597380293228-a94cf07d8d08?q=80&w=1935&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-      "imageHint": "creative studio"
-    },
-    {
-      "id": "rv-1-2",
-      "description": "Close up of professional camera equipment in a studio setting.",
-      "imageUrl": "https://images.unsplash.com/photo-1607469242133-d14c3303b6a9?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-      "imageHint": "camera equipment"
-    },
-    {
-      "id": "rv-2-1",
-      "description": "A photographer setting up a shot in a studio.",
-      "imageUrl": "https://images.unsplash.com/photo-1533038230885-a7b45a905b1c?q=80&w=1935&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-      "imageHint": "photographer studio"
-    },
-    {
-      "id": "rv-2-2",
-      "description": "A makeup artist's table with various brushes and cosmetics.",
-      "imageUrl": "https://images.unsplash.com/photo-1590794346219-6f35ce822739?q=80&w=2080&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-      "imageHint": "makeup artist"
-    },
-    {
-      "id": "package-1",
-      "description": "A brand photoshoot in progress in a stylish studio.",
-      "imageUrl": "https://images.unsplash.com/photo-1521142978313-a41ed5f45eda?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-      "imageHint": "brand photoshoot"
-    },
-    {
-      "id": "package-2",
-      "description": "A team of creators collaborating on a content plan.",
-      "imageUrl": "https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-      "imageHint": "creative team"
-    },
-    {
-      "id": "package-3",
-      "description": "A solo creator editing photos on a laptop in a cafe.",
-      "imageUrl": "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-      "imageHint": "creator editing"
-    },
-    {
       "id": "faq-hero",
       "description": "A minimalist image of a lightbulb, representing ideas and questions.",
       "imageUrl": "https://images.unsplash.com/photo-1542438459-00b2125358df?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
@@ -121,52 +55,100 @@
       "imageHint": "creative meeting"
     },
     {
-      "id": "studio-5-1",
-      "description": "A minimal photo studio with white walls, high ceilings, and a single statement chair.",
-      "imageUrl": "https://images.unsplash.com/photo-1567958451998-c11c9ca41088?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-      "imageHint": "minimalist studio"
+      "id": "mint-room-1",
+      "imageUrl": "https://images.unsplash.com/photo-1621542864146-46c51689f19f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHx0aGVtZWQlMjByb29tJTIwc3R1ZGlvfGVufDB8fHx8MTc2ODgzMjkyMHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "description": "A beautifully styled room with curated furniture and large windows.",
+      "imageHint": "themed room studio"
     },
     {
-      "id": "studio-5-2",
-      "description": "A close up on a concrete floor texture in a modern studio.",
-      "imageUrl": "https://images.unsplash.com/photo-1629814352936-3a951474d2fe?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-      "imageHint": "concrete floor"
+      "id": "mint-room-2",
+      "imageUrl": "https://images.unsplash.com/photo-1572979986747-e7836c88fd51?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxuYXR1cmFsJTIwbGlnaHR8ZW58MHx8fHwxNzY4Nzc1MDkwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "description": "Sunlight streaming into a bright and airy studio space.",
+      "imageHint": "natural light"
     },
     {
-      "id": "studio-6-1",
-      "description": "A large industrial warehouse space converted into a photo studio, with roller doors and high ceilings.",
-      "imageUrl": "https://images.unsplash.com/photo-1621245723467-b1c93a0d5c0e?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-      "imageHint": "industrial warehouse"
+      "id": "that-studio-1",
+      "imageUrl": "https://images.unsplash.com/photo-1760780567530-389d8a3fba75?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHx2ZXJzYXRpbGUlMjBzdHVkaW98ZW58MHx8fHwxNzY4ODMyOTIxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "description": "A versatile studio space with white walls and professional lighting equipment.",
+      "imageHint": "versatile studio"
     },
     {
-      "id": "studio-6-2",
-      "description": "Metal beams and industrial details of a warehouse ceiling.",
-      "imageUrl": "https://images.unsplash.com/photo-1552072898-9508889419b6?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-      "imageHint": "metal beams"
+      "id": "that-studio-2",
+      "imageUrl": "https://images.unsplash.com/photo-1758611975192-7dad1e4c8cd9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzdHVkaW8lMjBhY2Nlc3N8ZW58MHx8fHwxNzY4ODMyOTIyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "description": "A studio setup for 24/7 access in a creative building.",
+      "imageHint": "studio access"
     },
     {
-      "id": "studio-7-1",
-      "description": "A cozy studio with lifestyle props, plants, and soft furniture.",
-      "imageUrl": "https://images.unsplash.com/photo-1615875605825-5eb9bb5fea22?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-      "imageHint": "lifestyle studio"
+      "id": "wade-studio-1",
+      "imageUrl": "https://images.unsplash.com/photo-1570061851151-7adc1853e16e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Y3ljbG9yYW1hJTIwd2FsbHxlbnwwfHx8fDE3Njg4MzI5MjF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "description": "A large white cyclorama wall in an industrial-chic studio.",
+      "imageHint": "cyclorama wall"
     },
     {
-      "id": "studio-7-2",
-      "description": "A detail shot of a mid-century modern chair and a large plant.",
-      "imageUrl": "https://images.unsplash.com/photo-1592078615290-033ee584e267?q=80&w=1964&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-      "imageHint": "modern chair"
+      "id": "wade-studio-2",
+      "imageUrl": "https://images.unsplash.com/photo-1676567463951-45886b57a77f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxpbmR1c3RyaWFsJTIwc3R1ZGlvfGVufDB8fHx8MTc2ODgzMjkyMHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "description": "Exposed pipes and concrete floors in an industrial studio.",
+      "imageHint": "industrial studio"
     },
     {
-      "id": "studio-8-1",
-      "description": "A rooftop studio space with a view of the Toronto skyline.",
-      "imageUrl": "https://images.unsplash.com/photo-1606561342230-d8d123a693f7?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-      "imageHint": "rooftop view"
+      "id": "icon-studio-1",
+      "imageUrl": "https://images.unsplash.com/photo-1766615984203-0516baae7574?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHx1bmlxdWUlMjByb29tfGVufDB8fHx8MTc2ODgzMjkyMXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "description": "One of five unique rooms at a versatile studio space.",
+      "imageHint": "unique room"
     },
     {
-      "id": "studio-8-2",
-      "description": "Glass railings on a modern balcony overlooking a city.",
-      "imageUrl": "https://images.unsplash.com/photo-1583329437146-24a4843b71f6?q=80&w=1964&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-      "imageHint": "glass railing"
+      "id": "icon-studio-2",
+      "imageUrl": "https://images.unsplash.com/photo-1559310415-1e164ccd653a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzdHVkaW8lMjBsb3VuZ2V8ZW58MHx8fHwxNzY4ODMyOTIwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "description": "A client lounge area in a professional photo studio.",
+      "imageHint": "studio lounge"
+    },
+    {
+      "id": "nosso-studio-1",
+      "imageUrl": "https://images.unsplash.com/photo-1674293627615-0d8ad38c20ec?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxtaW5pbWFsaXN0JTIwbG9mdHxlbnwwfHx8fDE3Njg4MzI5MjF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "description": "A minimalist loft studio with clean lines and lots of natural light.",
+      "imageHint": "minimalist loft"
+    },
+    {
+      "id": "nosso-studio-2",
+      "imageUrl": "https://images.unsplash.com/photo-1669162366233-ae69ff7f9e60?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxjb25jcmV0ZSUyMGZsb29yc3xlbnwwfHx8fDE3Njg4MzI5MjB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "description": "Polished concrete floors and simple, elegant furniture in a studio.",
+      "imageHint": "concrete floors"
+    },
+    {
+      "id": "sorry-studio-1",
+      "imageUrl": "https://images.unsplash.com/photo-1653200256306-6dc84510dfb6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzZWFtbGVzcyUyMGN5Y2xvcmFtYXxlbnwwfHx8fDE3Njg4MzI5MjF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "description": "A huge, seamless cyclorama wall in a production studio.",
+      "imageHint": "seamless cyclorama"
+    },
+    {
+      "id": "sorry-studio-2",
+      "imageUrl": "https://images.unsplash.com/photo-1738700347493-b9562d386277?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxoaWdoJTIwY2VpbGluZ3N8ZW58MHx8fHwxNzY4ODMyOTIxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "description": "High ceilings and professional rigging in a large studio.",
+      "imageHint": "high ceilings"
+    },
+    {
+      "id": "district-28-1",
+      "imageUrl": "https://images.unsplash.com/photo-1515168833906-d2a3b82b302a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxldmVudCUyMHNwYWNlfGVufDB8fHx8MTc2ODgzMjkyMHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "description": "A massive studio space ready for a large-scale event or shoot.",
+      "imageHint": "event space"
+    },
+    {
+      "id": "district-28-2",
+      "imageUrl": "https://images.unsplash.com/photo-1700915181916-a437d4fdab66?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxsb2Z0JTIwd2luZG93c3xlbnwwfHx8fDE3Njg4MzI5MjF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "description": "Large loft-style windows in a production studio.",
+      "imageHint": "loft windows"
+    },
+    {
+      "id": "bon-soleil-1",
+      "imageUrl": "https://picsum.photos/seed/bs1/600/400",
+      "description": "A hard loft studio in a heritage building with exposed brick.",
+      "imageHint": "hard loft"
+    },
+    {
+      "id": "bon-soleil-2",
+      "imageUrl": "https://images.unsplash.com/photo-1692291051778-014c9b193830?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxib3V0aXF1ZSUyMHN0dWRpb3xlbnwwfHx8fDE3Njg4MzI5MjF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "description": "Ground-level entry to a boutique studio space.",
+      "imageHint": "boutique studio"
     }
   ]
 }
