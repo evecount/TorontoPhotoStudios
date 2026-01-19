@@ -75,6 +75,7 @@ This phase looks further into the future, where the AI evolves from an assistant
 *   **Step 11: Introduce Studio-Side AI.**
     *   Provide studios with their own AI agents that understand their calendar (via the imported calendar links), amenities, and pricing.
     *   This AI will power a "Guestbook" or public-facing chat on each studio's listing page, allowing visitors to ask questions and get instant answers without needing to contact the owner directly. This offloads the burden of repetitive inquiries, which is especially helpful for solo operators.
+    *   **Crucially, we will also provide a simple embeddable widget, allowing studio owners to integrate this AI assistant directly onto their own websites.** This provides immense value outside of our platform and acts as a viral growth loop.
     *   The AI could also provide instant, automated quotes or answer preliminary questions from clients on behalf of the studio.
 
 *   **Step 12: Enable AI-to-AI Negotiation.**
