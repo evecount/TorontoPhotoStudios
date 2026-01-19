@@ -22,6 +22,7 @@ export default function Footer() {
               <li><Link href="/studios" className="text-muted-foreground hover:text-primary">Studios</Link></li>
               <li><Link href="/about" className="text-muted-foreground hover:text-primary">About</Link></li>
               <li><Link href="/planner" className="text-muted-foreground hover:text-primary">AI Planner</Link></li>
+              <li><Link href="/pitch-deck" className="text-muted-foreground hover:text-primary">Pitch Deck</Link></li>
               <li><Link href="/faq" className="text-muted-foreground hover:text-primary">FAQ</Link></li>
             </ul>
           </div>
