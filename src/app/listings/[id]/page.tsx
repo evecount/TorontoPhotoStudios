@@ -1,13 +1,15 @@
+
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
 import { listings } from '@/lib/data';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
 import { Separator } from '@/components/ui/separator';
-import { Check, Mail, Globe, Phone } from 'lucide-react';
+import { Check, Mail, Globe, Bot, Send } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
+import { Input } from '@/components/ui/input';
 
 export function generateStaticParams() {
   return listings.map((listing) => ({
@@ -77,7 +79,7 @@ export default function ListingDetailPage({ params }: { params: { id: string } }
         </div>
         
         <div className="lg:col-span-1">
-          <div className="sticky top-24">
+          <div className="sticky top-24 space-y-8">
             <Card className="shadow-xl">
               <CardHeader>
                 <CardTitle className="font-headline text-2xl">Contact & Booking</CardTitle>
@@ -87,7 +89,7 @@ export default function ListingDetailPage({ params }: { params: { id: string } }
                   ${listing.pricePerDay} <span className="text-base font-normal text-muted-foreground">/ day</span>
                 </p>
                 <p className="text-muted-foreground">
-                  Contact the studio directly to book or inquire.
+                  Contact the studio directly to book or inquire. Their website is front and center.
                 </p>
                 <div className="space-y-3">
                   {listing.website && (
@@ -111,6 +113,29 @@ export default function ListingDetailPage({ params }: { params: { id: string } }
                   Mention Toronto Photo Studios when you get in touch!
                  </p>
               </CardFooter>
+            </Card>
+
+            <Card>
+                <CardHeader className="flex flex-row items-center gap-4 space-y-0">
+                    <Bot className="h-8 w-8 text-accent" />
+                    <CardTitle className="font-headline text-2xl">Ask the Studio AI</CardTitle>
+                </CardHeader>
+                <CardContent>
+                    <p className="text-muted-foreground mb-4">
+                        Have a question? The studio's AI guestbook can help with instant answers about amenities, availability, or policies.
+                    </p>
+                    <div className="flex w-full items-center space-x-2">
+                        <Input type="text" placeholder="e.g., 'Is there free parking?'" />
+                        <Button type="submit" size="icon" aria-label="Send question">
+                            <Send className="h-4 w-4" />
+                        </Button>
+                    </div>
+                </CardContent>
+                 <CardFooter>
+                    <p className="text-xs text-muted-foreground">
+                        Feature coming soon! This is part of our vision to automate studio communications.
+                    </p>
+                 </CardFooter>
             </Card>
           </div>
         </div>
