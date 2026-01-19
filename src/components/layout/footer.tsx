@@ -13,7 +13,7 @@ export default function Footer() {
               <Camera className="h-8 w-8 text-primary" />
               <span className="text-xl font-bold font-headline">Toronto Photo Studios</span>
             </Link>
-            <p className="text-muted-foreground">An open directory and community for Toronto's top photo studios, creators, and brands.</p>
+            <p className="text-muted-foreground">The AI-powered platform connecting Toronto's top creators, brands, and studios.</p>
           </div>
 
           <div>
