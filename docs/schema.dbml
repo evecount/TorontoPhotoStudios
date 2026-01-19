@@ -1,77 +1,60 @@
-// docs/schema.dbml
-
-// Use DBML to define your database structure.
-// Docs: https://dbml.org/docs
-
-// Level 1: Core Entities
-
-Table User as U {
-  id string [primary key, note: 'Corresponds to Firebase Auth UID']
-  role string [note: 'Enum: creator, brand, admin']
-  email string [unique, not null]
+Table Users {
+  id string [primary key]
+  role string [note: 'Can be "creator", "brand", or "admin"']
+  email string
   displayName string
   photoUrl string
+
+  Note: 'Represents a user of the platform.'
 }
 
-Table CreatorProfile {
-  userId string [primary key, ref: > U.id]
-  specialties string[] [note: 'Enum: photographer, makeup_artist, model, stylist']
-  portfolio string[]
-  bio string
-}
-
-Table BrandProfile {
-  userId string [primary key, ref: > U.id]
-  companyName string
-  website string
-  industry string
-}
-
-Table Studio {
+Table Studios {
   id string [primary key]
+  ownerId string [ref: > Users.id]
   name string
   description string
   address string
-  pricePerHour number
+  website string
+  contactEmail string
+  pricePerDay number
   amenities string[]
   photos string[]
+  capacity number
+
+  Note: 'Represents a photo studio available for booking. Owned by a User.'
 }
 
-Table Service {
+Table CreatorProfiles {
+  userId string [primary key, ref: > Users.id]
+  headline string
+  bio string
+  specialty string [note: 'e.g., Photographer, Videographer']
+  skills string[]
+  portfolioUrl string
+  rate string
+
+  Note: 'A public profile for a creator, acting as their listing.'
+}
+
+Table BrandProfiles {
+  userId string [primary key, ref: > Users.id]
+  brandName string
+  brandWebsite string
+  brandLogoUrl string
+  about string
+
+  Note: 'A public profile for a brand.'
+}
+
+Table Gigs {
   id string [primary key]
-  creatorId string [ref: > U.id]
+  brandId string [ref: > Users.id]
   title string
   description string
-  price number
+  deliverables string
+  budget number
+  requiredSkills string[]
+  status string [note: 'open, in_progress, closed']
+
+  Note: 'A job posting by a brand.'
 }
-
-Table Gig {
-  id string [primary key]
-  brandId string [ref: > U.id]
-  creatorIds string[] [note: 'Array of User IDs (creators)']
-  studioId string [ref: > Studio.id]
-  serviceIds string[] [note: 'Array of Service IDs']
-  contentPlanId string [ref: > ContentPlan.id]
-  shootDate datetime
-  status string [note: 'Enum: pending, confirmed, completed, cancelled']
-}
-
-Table ContentPlan {
-  id string [primary key]
-  brandId string [ref: > U.id]
-  brief string
-  generatedPlan string
-  suggestedCreators string[] [note: 'Array of User IDs (creators)']
-  suggestedStudios string[] [note: 'Array of Studio IDs']
-}
-
-// Level 2: Relationships Notes
-// One-to-One Relationships are modeled by using the same primary key.
-// e.g., A User with a specific ID has one CreatorProfile with that same ID.
-
-// One-to-Many relationships are modeled with foreign key references.
-// e.g., A User (creator) can offer multiple Services.
-
-// Many-to-Many relationships are modeled using arrays of IDs in Firestore.
-// e.g., A Gig can have multiple Creators (via creatorIds).
-// DBML does not have native support for array-based relations, so we use notes to document them.

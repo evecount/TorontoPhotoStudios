@@ -11,6 +11,14 @@ service cloud.firestore {
       return request.auth != null;
     }
 
+    function getUserRole(userId) {
+      return get(/databases/$(database)/documents/users/$(userId)).data.role;
+    }
+
+    function isBrand(userId) {
+        return getUserRole(userId) == 'brand';
+    }
+
     match /users/{userId} {
       allow get: if isSignedIn();
       allow list: if false;
@@ -25,6 +33,28 @@ service cloud.firestore {
       allow get, list: if true;
       allow create: if isSignedIn(); // Anyone signed in can create a studio listing
       allow update, delete: if isStudioOwner();
+    }
+
+    match /creator-profiles/{userId} {
+        allow get, list: if true;
+        allow create, update: if isOwner(userId);
+        allow delete: if false;
+    }
+
+    match /brand-profiles/{userId} {
+        allow get, list: if true;
+        allow create, update: if isOwner(userId);
+        allow delete: if false;
+    }
+
+    match /gigs/{gigId} {
+        function isGigOwner() {
+            return request.auth != null && request.auth.uid == resource.data.brandId;
+        }
+
+        allow get, list: if true;
+        allow create: if isSignedIn() && isBrand(request.auth.uid);
+        allow update, delete: if isGigOwner();
     }
   }
 }

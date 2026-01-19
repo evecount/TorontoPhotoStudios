@@ -1,10 +1,9 @@
 {
   "entities": {
     "User": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
       "title": "User",
       "type": "object",
-      "description": "Represents a user of the platform, who can be a studio owner or an admin.",
+      "description": "Represents a user of the platform, who can be a creator, a brand representative, or an admin.",
       "properties": {
         "id": {
           "type": "string",
@@ -13,7 +12,7 @@
         "role": {
           "type": "string",
           "description": "The primary role of the user.",
-          "enum": ["studio_owner", "admin"]
+          "enum": ["creator", "brand", "admin"]
         },
         "email": {
           "type": "string",
@@ -33,13 +32,12 @@
       "required": ["id", "role", "email", "displayName"]
     },
     "Studio": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
       "title": "Studio",
       "type": "object",
       "description": "Represents a photo studio available for booking.",
       "properties": {
         "id": { "type": "string" },
-        "ownerId": { "type": "string", "description": "The user ID of the studio owner."},
+        "ownerId": { "type": "string", "description": "The user ID of the owner (can be a creator or a brand)." },
         "name": { "type": "string" },
         "description": { "type": "string" },
         "address": { "type": "string" },
@@ -51,6 +49,50 @@
         "capacity": { "type": "number" }
       },
       "required": ["id", "ownerId", "name", "address", "pricePerDay"]
+    },
+    "CreatorProfile": {
+        "title": "Creator Profile",
+        "type": "object",
+        "description": "A public profile for a creator, acting as their 'listing'.",
+        "properties": {
+            "userId": { "type": "string", "description": "The ID of the user this profile belongs to." },
+            "headline": { "type": "string", "description": "A short, catchy headline for the creator." },
+            "bio": { "type": "string", "description": "The creator's biography." },
+            "specialty": { "type": "string", "enum": ["Photographer", "Videographer", "Makeup Artist", "Stylist", "Model"] },
+            "skills": { "type": "array", "items": { "type": "string" }, "description": "A list of the creator's skills." },
+            "portfolioUrl": { "type": "string", "format": "uri" },
+            "rate": { "type": "string", "description": "The creator's rate (e.g., per hour, per day, per project)." }
+        },
+        "required": ["userId", "headline", "specialty"]
+    },
+    "BrandProfile": {
+        "title": "Brand Profile",
+        "type": "object",
+        "description": "A public profile for a brand.",
+        "properties": {
+            "userId": { "type": "string", "description": "The ID of the primary user managing this brand profile." },
+            "brandName": { "type": "string" },
+            "brandWebsite": { "type": "string", "format": "uri" },
+            "brandLogoUrl": { "type": "string", "format": "uri" },
+            "about": { "type": "string" }
+        },
+        "required": ["userId", "brandName"]
+    },
+    "Gig": {
+        "title": "Gig",
+        "type": "object",
+        "description": "A job or project posting by a brand, which is a form of listing.",
+        "properties": {
+            "id": { "type": "string" },
+            "brandId": { "type": "string", "description": "The user ID of the brand that posted the gig." },
+            "title": { "type": "string" },
+            "description": { "type": "string" },
+            "deliverables": { "type": "string" },
+            "budget": { "type": "number" },
+            "requiredSkills": { "type": "array", "items": { "type": "string" } },
+            "status": { "type": "string", "enum": ["open", "in_progress", "closed"] }
+        },
+        "required": ["id", "brandId", "title", "description", "budget"]
     }
   },
   "auth": {
@@ -65,6 +107,18 @@
       {
         "path": "/studios/{studioId}",
         "definition": { "schema": { "$ref": "#/entities/Studio" } }
+      },
+      {
+        "path": "/creator-profiles/{userId}",
+        "definition": { "schema": { "$ref": "#/entities/CreatorProfile" } }
+      },
+      {
+        "path": "/brand-profiles/{userId}",
+        "definition": { "schema": { "$ref": "#/entities/BrandProfile" } }
+      },
+      {
+        "path": "/gigs/{gigId}",
+        "definition": { "schema": { "$ref": "#/entities/Gig" } }
       }
     ]
   }
