@@ -38,13 +38,13 @@ export default function AboutPage() {
                     This platform wasn't dreamed up in a boardroom. It was born from the front lines of Toronto's creative scene. As a former photo studio manager, I lived the daily frustrations that many of you know all too well. I know these pains because I've lived them.
                 </p>
                 <p>
-                    I saw talented creators scrambling for their next gig. I saw incredible studios sitting empty, their potential untapped. And I saw clients—agencies, brands, producers—spending countless hours just trying to connect the dots, managing a chaotic process of booking talent and space. 
+                    I saw talented creators scrambling for their next gig. I saw incredible studios sitting empty, their potential untapped. And I saw clients—agencies, brands, producers—spending countless hours just trying to connect the dots. The burnout was real. The abuse of trust, the privacy violations... it all became too much.
+                </p>
+                 <p>
+                    I had to exit the industry I loved. But I was determined to return—not as a participant in a broken system, but as an architect of a new one. I went back to school, armed myself with technology, and began designing the permanent solution to these problems.
                 </p>
                 <p>
                     Toronto Photo Studios is my answer. It's an experiment—and a completely free one—starting here at home, to see if we can build a better way to work. We're creating a model that automates the administrative grind and eliminates the friction, so that creators can focus on what they do best: creating.
-                </p>
-                <p>
-                    Our vision is to build the ultimate tool for end-to-end production. If this model proves successful in Toronto, we plan to expand. This is more than just a directory; it's the beginning of a smarter, more connected creative industry. Thank you for being a part of it.
                 </p>
                  <Button asChild size="lg" className="mt-6">
                     <Link href="/planner">Plan with AI</Link>
