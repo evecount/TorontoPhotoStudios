@@ -146,8 +146,8 @@ export default function LoginPage() {
                             <Label htmlFor="creator">Creator</Label>
                         </div>
                         <div className="flex items-center space-x-2">
-                            <RadioGroupItem value="brand" id="brand" />
-                            <Label htmlFor="brand">Brand</Label>
+                            <RadioGroupItem value="client" id="client" />
+                            <Label htmlFor="client">Client</Label>
                         </div>
                     </RadioGroup>
                 </div>

@@ -15,8 +15,8 @@ service cloud.firestore {
       return get(/databases/$(database)/documents/users/$(userId)).data.role;
     }
 
-    function isBrand(userId) {
-        return getUserRole(userId) == 'brand';
+    function isClient(userId) {
+        return getUserRole(userId) == 'client';
     }
 
     match /users/{userId} {
@@ -41,7 +41,7 @@ service cloud.firestore {
         allow delete: if false;
     }
 
-    match /brand-profiles/{userId} {
+    match /client-profiles/{userId} {
         allow get, list: if true;
         allow create, update: if isOwner(userId);
         allow delete: if false;
@@ -49,11 +49,11 @@ service cloud.firestore {
 
     match /gigs/{gigId} {
         function isGigOwner() {
-            return request.auth != null && request.auth.uid == resource.data.brandId;
+            return request.auth != null && request.auth.uid == resource.data.clientId;
         }
 
         allow get, list: if true;
-        allow create: if isSignedIn() && isBrand(request.auth.uid);
+        allow create: if isSignedIn() && isClient(request.auth.uid);
         allow update, delete: if isGigOwner();
     }
   }

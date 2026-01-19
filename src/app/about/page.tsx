@@ -25,7 +25,7 @@ export default function AboutPage() {
         <div className="relative z-10 flex h-full flex-col items-center justify-center text-center text-white p-4">
           <h1 className="font-headline text-4xl md:text-6xl font-bold">Our Manifesto</h1>
           <p className="mt-4 max-w-3xl text-lg md:text-xl text-primary-foreground/90">
-            The AI-powered platform where brands and creators connect, plan, and produce incredible content.
+            The AI-powered platform where clients and creators connect, plan, and produce incredible content.
           </p>
         </div>
       </section>
@@ -35,10 +35,10 @@ export default function AboutPage() {
             <div className="prose prose-lg prose-invert mx-auto text-center">
                  <h2 className="font-headline text-3xl md:text-4xl font-bold">The Future of Content Creation is Collaborative</h2>
                 <p className="lead">
-                    Toronto Photo Studios isn't just a list of spaces; it's an intelligent ecosystem. We saw a gap between brands with brilliant ideas, creators with raw talent, and the perfect studios waiting to be discovered. Our platform is the bridge, powered by AI.
+                    Toronto Photo Studios isn't just a list of spaces; it's an intelligent ecosystem. We saw a gap between clients with brilliant ideas, creators with raw talent, and the perfect studios waiting to be discovered. Our platform is the bridge, powered by AI.
                 </p>
                 <p>
-                    We are building the ultimate tool for end-to-end production. Brands can generate entire content plans, discover and book the right creators for the job, and schedule shoots—all in one place. Creators can find paid gigs, manage their bookings, and collaborate with top-tier brands without the typical friction.
+                    We are building the ultimate tool for end-to-end production. Clients can generate entire content plans, discover and book the right creators for the job, and schedule shoots—all in one place. Creators can find paid gigs, manage their bookings, and collaborate with top-tier clients without the typical friction.
                 </p>
                 <p>
                     For those who need extra support, we offer full-service production to handle the logistics. Our mission is to eliminate barriers, automate the mundane, and provide the infrastructure for Toronto's creative community to thrive. This is where your next project begins.
@@ -54,12 +54,12 @@ export default function AboutPage() {
         <div className="container mx-auto px-4 text-center">
           <h2 className="font-headline text-3xl md:text-4xl font-bold">An Ecosystem for Creation</h2>
           <p className="mt-2 text-muted-foreground max-w-2xl mx-auto">
-            We connect brands with talented creators and provide the tools to bring content plans to life, from scheduling to production.
+            We connect clients with talented creators and provide the tools to bring content plans to life, from scheduling to production.
           </p>
           <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-8">
             <div className="flex flex-col items-center p-6 rounded-lg">
                 <ShoppingBag className="h-12 w-12 text-primary"/>
-                <h3 className="font-headline mt-4 text-2xl font-semibold">For Brands</h3>
+                <h3 className="font-headline mt-4 text-2xl font-semibold">For Clients</h3>
                 <p className="mt-2 text-muted-foreground">Use AI to build content plans and discover the perfect creators for your vision.</p>
                 <Button asChild variant="outline" className="mt-4">
                     <Link href="/login">Post a Gig</Link>
@@ -68,7 +68,7 @@ export default function AboutPage() {
              <div className="flex flex-col items-center p-6 rounded-lg">
                 <Camera className="h-12 w-12 text-primary"/>
                 <h3 className="font-headline mt-4 text-2xl font-semibold">For Creators</h3>
-                <p className="mt-2 text-muted-foreground">Find exciting gigs, manage your schedule, and collaborate with amazing brands.</p>
+                <p className="mt-2 text-muted-foreground">Find exciting gigs, manage your schedule, and collaborate with amazing clients.</p>
                 <Button asChild variant="outline" className="mt-4">
                     <Link href="/login">Find Gigs</Link>
                 </Button>

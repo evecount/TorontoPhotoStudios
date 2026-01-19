@@ -1,83 +1,67 @@
-//// --------------------------------------------------------------------------------
-//// DBML (Database Markup Language)
-////
-//// This file is a visual representation of the Firestore data model.
-//// You can use a tool like dbdiagram.io to visualize this schema.
-////
-//// Learn more about DBML here: https://dbml.org/docs
-//// --------------------------------------------------------------------------------
-
 Project "Toronto Photo Studios" {
   database_type: 'Firestore'
-  Note: 'This is a schema for the Toronto Photo Studios platform, outlining the main data collections and their relationships.'
+  note: 'This DBML schema represents the Firestore data structure for the Toronto Photo Studios platform.'
 }
 
-//// --------------------------------------------------------------------------------
-//// Table Definitions (Representing Firestore Collections)
-//// --------------------------------------------------------------------------------
-
-// Users collection
-Table User as "users" {
-  id string [pk, note: "User ID from Firebase Auth"]
-  role string [note: 'Enum: ["creator", "brand", "admin"]']
+Table Users {
+  id string [primary key, note: 'Unique identifier from Firebase Auth']
+  role string [note: "Enum: 'creator', 'client', 'admin'"]
   email string [unique, not null]
   displayName string
-  photoUrl string [note: "URL to the user's profile picture"]
-  
-  Note: 'Stores basic information for all users.'
+  photoUrl string [note: 'URL for profile picture']
 }
 
-// Studios collection
-Table Studio as "studios" {
-  id string [pk]
-  ownerId string [ref: > User.id]
+Table Studios {
+  id string [primary key, note: 'Auto-generated ID']
+  ownerId string [ref: > Users.id, note: 'ID of the user who owns the studio']
   name string [not null]
   description string
   address string [not null]
   website string
   contactEmail string
   pricePerDay number [not null]
-  amenities string[]
-  photos string[]
+  amenities array
+  photos array
   capacity number
-  
-  Note: 'Represents a physical photo studio that can be booked.'
 }
 
-// CreatorProfiles collection
-Table CreatorProfile as "creator-profiles" {
-  userId string [pk, ref: > User.id]
+Table CreatorProfiles {
+  userId string [primary key, ref: > Users.id]
   headline string [not null]
   bio string
-  specialty string [not null, note: 'Enum: ["Photographer", "Videographer", "Director", "Producer", "Stylist", "Makeup Artist", "Art Director", "Set Designer"]']
-  skills string[]
+  specialty string [not null, note: "Enum: 'Photographer', 'Videographer', 'Director', 'Producer', etc."]
+  skills array
   portfolioUrl string
-  rate string [note: 'e.g., per hour, per day']
-  
-  Note: 'Public-facing profiles for creators, acting as their "listing".'
+  rate string
 }
 
-// BrandProfiles collection
-Table BrandProfile as "brand-profiles" {
-  userId string [pk, ref: > User.id]
-  brandName string [not null]
-  brandWebsite string
-  brandLogoUrl string
+Table ClientProfiles {
+  userId string [primary key, ref: > Users.id]
+  clientName string [not null]
+  clientWebsite string
+  clientLogoUrl string
   about string
-  
-  Note: 'Public-facing profiles for brands.'
 }
 
-// Gigs collection
-Table Gig as "gigs" {
-  id string [pk]
-  brandId string [ref: > User.id, note: "The user ID of the brand who posted it"]
+Table Gigs {
+  id string [primary key, note: 'Auto-generated ID']
+  clientId string [not null, ref: > Users.id]
   title string [not null]
   description string [not null]
   deliverables string
   budget number [not null]
-  requiredSkills string[]
-  status string [not null, note: 'Enum: ["open", "in_progress", "closed"]']
-  
-  Note: 'A job posting by a brand to hire creators.'
+  requiredSkills array
+  status string [note: "Enum: 'open', 'in_progress', 'closed'"]
+}
+
+Note UsersNote {
+  'A user can be a creator who performs work, a client who posts work, or an admin.'
+}
+
+Note GigsNote {
+  'A Gig is a job posting by a Client to hire Creators.'
+}
+
+Note ProfilesNote {
+  'CreatorProfiles and ClientProfiles are public-facing pages that act as listings for those user types.'
 }

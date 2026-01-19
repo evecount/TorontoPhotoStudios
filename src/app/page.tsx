@@ -28,7 +28,7 @@ export default function Home() {
             Create. Collaborate. Captivate.
           </h1>
           <p className="mt-4 max-w-2xl text-lg md:text-xl text-primary-foreground/90">
-            The AI-powered platform for creators and brands to produce stunning content, seamlessly.
+            The AI-powered platform for creators and clients to produce stunning content, seamlessly.
           </p>
           <div className="mt-8 flex gap-4">
             <Button asChild size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90">
@@ -66,12 +66,12 @@ export default function Home() {
         <div className="container mx-auto px-4 text-center">
           <h2 className="font-headline text-3xl md:text-4xl font-bold">An Ecosystem for Creation</h2>
           <p className="mt-2 text-muted-foreground max-w-2xl mx-auto">
-            We connect brands with talented creators and provide the tools to bring content plans to life, from scheduling to production.
+            We connect clients with talented creators and provide the tools to bring content plans to life, from scheduling to production.
           </p>
           <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-8">
             <div className="flex flex-col items-center p-6 rounded-lg">
                 <ShoppingBag className="h-12 w-12 text-primary"/>
-                <h3 className="font-headline mt-4 text-2xl font-semibold">For Brands</h3>
+                <h3 className="font-headline mt-4 text-2xl font-semibold">For Clients</h3>
                 <p className="mt-2 text-muted-foreground">Use AI to build content plans and discover the perfect creators for your vision.</p>
                 <Button asChild variant="outline" className="mt-4">
                     <Link href="/login">Post a Gig</Link>
@@ -80,7 +80,7 @@ export default function Home() {
              <div className="flex flex-col items-center p-6 rounded-lg">
                 <Camera className="h-12 w-12 text-primary"/>
                 <h3 className="font-headline mt-4 text-2xl font-semibold">For Creators</h3>
-                <p className="mt-2 text-muted-foreground">Find exciting gigs, manage your schedule, and collaborate with amazing brands.</p>
+                <p className="mt-2 text-muted-foreground">Find exciting gigs, manage your schedule, and collaborate with amazing clients.</p>
                 <Button asChild variant="outline" className="mt-4">
                     <Link href="/login">Find Gigs</Link>
                 </Button>
