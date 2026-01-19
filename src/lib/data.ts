@@ -6,96 +6,104 @@ export const listings: Listing[] = [
     title: 'The Junction Creative Loft',
     type: 'Studio',
     description: 'A beautiful, open-concept loft studio in the heart of The Junction. Featuring exposed brick, 14-foot ceilings, and massive south-facing windows that provide amazing natural light all day.',
-    pricePerNight: 550,
+    pricePerDay: 550,
     location: 'The Junction, Toronto',
     amenities: ['Natural Light', 'Exposed Brick', 'Wi-Fi', 'Makeup Station', 'Clothing Rack', 'Kitchenette'],
-    maxGuests: 10,
+    capacity: 10,
     imageIds: ['room-1-1', 'room-1-2'],
-    checkInInstructions: 'Access via the red door on the laneway. Code for the lockbox is 5842. Studio is on the second floor.'
+    website: 'https://example.com',
+    contactEmail: 'contact@junctioncreative.com',
   },
   {
     id: '2',
     title: 'East End Cyclorama Studio',
     type: 'Studio',
     description: 'A fully-equipped professional photo studio in Leslieville. Features a large, pre-lit two-wall cyclorama, a full lighting grid, and a wide selection of backdrops and gear available for rent.',
-    pricePerNight: 750,
+    pricePerDay: 750,
     location: 'Leslieville, Toronto',
     amenities: ['Cyclorama Wall', 'Lighting Grid', 'Grip Equipment', 'Sound System', 'Loading Dock', 'Parking'],
-    maxGuests: 15,
+    capacity: 15,
     imageIds: ['room-2-1', 'room-2-2'],
-    checkInInstructions: 'Please buzz at the main entrance. The studio manager will let you in and provide you with your access fob.'
+    website: 'https://example.com',
+    contactEmail: 'booking@eastendcyc.com',
   },
   {
     id: '3',
     title: 'Queen West Natural Light Studio',
     type: 'Studio',
     description: 'A bright and airy studio on Queen Street West with wall-to-wall windows. Perfect for fashion, portrait, and lifestyle photography. Includes a curated selection of props and furniture.',
-    pricePerNight: 450,
+    pricePerDay: 450,
     location: 'Queen West, Toronto',
     amenities: ['Natural Light', 'Curated Props', 'Passenger Elevator', 'Hardwood Floors', 'Sonos Speaker'],
-    maxGuests: 8,
+    capacity: 8,
     imageIds: ['rv-1-1', 'rv-1-2'],
-    checkInInstructions: 'The studio is located on the 3rd floor. The elevator is down the main hall to your left. Use code 1989 for entry.'
+    website: 'https://example.com',
+    contactEmail: 'info@queenweststudio.com',
   },
   {
     id: '4',
     title: 'Liberty Village Production Hub',
     type: 'Studio',
     description: 'A versatile production space in Liberty Village suitable for both photo and video shoots. This ground-floor studio offers easy loading, high ceilings, and a green screen setup.',
-    pricePerNight: 680,
+    pricePerDay: 680,
     location: 'Liberty Village, Toronto',
     amenities: ['Green Screen', 'High Ceilings', 'Ground Floor Access', 'Video Lighting', 'Client Lounge'],
-    maxGuests: 12,
+    capacity: 12,
     imageIds: ['rv-2-1', 'rv-2-2'],
-    checkInInstructions: 'Studio access is directly from the street. The door will be unlocked for your booking time. The studio manager will be on-site to greet you.'
+    website: 'https://example.com',
+    contactEmail: 'productions@libertyhub.com',
   },
   {
     id: '5',
     title: 'The Minimalist Downtown Spot',
     type: 'Studio',
     description: 'A clean, minimalist studio located in the downtown core. Perfect for product photography and clean, simple portraits. Features polished concrete floors and ample white space.',
-    pricePerNight: 400,
+    pricePerDay: 400,
     location: 'Downtown Core, Toronto',
     amenities: ['Concrete Floors', 'White Walls', 'Wi-Fi', 'Styling Area', 'Freight Elevator'],
-    maxGuests: 6,
+    capacity: 6,
     imageIds: ['studio-5-1', 'studio-5-2'],
-    checkInInstructions: 'Located on the 5th floor, suite 502. The building manager will provide access.'
+    website: 'https://example.com',
+    contactEmail: 'hello@minimalistspot.com',
   },
   {
     id: '6',
     title: 'Port Lands Industrial Space',
     type: 'Studio',
     description: 'A massive 3000 sq/ft industrial warehouse in the Port Lands, ideal for large-scale productions, music videos, and car photography. Features large bay doors for vehicle access.',
-    pricePerNight: 1200,
+    pricePerDay: 1200,
     location: 'Port Lands, Toronto',
     amenities: ['Vehicle Access', '3000 sq/ft', 'High Ceilings', 'Power Distribution', 'Parking'],
-    maxGuests: 25,
+    capacity: 25,
     imageIds: ['studio-6-1', 'studio-6-2'],
-    checkInInstructions: 'Contact studio manager upon arrival for access to the compound. On-site parking is available.'
+    website: 'https://example.com',
+    contactEmail: 'contact@portlandsindustrial.com',
   },
   {
     id: '7',
     title: 'Parkdale Lifestyle & Daylight Studio',
     type: 'Studio',
     description: 'A beautifully decorated lifestyle studio in Parkdale, filled with trendy furniture, plants, and props. Ideal for content creators, lookbooks, and influencer campaigns.',
-    pricePerNight: 520,
+    pricePerDay: 520,
     location: 'Parkdale, Toronto',
     amenities: ['Lifestyle Props', 'Natural Light', 'Vintage Furniture', 'Kitchen', 'Wi-Fi'],
-    maxGuests: 10,
+    capacity: 10,
     imageIds: ['studio-7-1', 'studio-7-2'],
-    checkInInstructions: 'The studio is a ground floor unit. A lockbox with the key is located on the front door handle. Code is 7275.'
+    website: 'https://example.com',
+    contactEmail: 'bookings@parkdalelifestyle.com',
   },
   {
     id: '8',
     title: 'The Skyline Rooftop Studio',
     type: 'Studio',
     description: 'A unique rooftop studio offering unobstructed views of the Toronto skyline. Best for golden hour shoots, interviews, and capturing stunning cityscapes. Access is weather-dependent.',
-    pricePerNight: 950,
+    pricePerDay: 950,
     location: 'King West, Toronto',
     amenities: ['Skyline View', 'Outdoor Space', 'Rooftop Access', 'Client Area', 'Wi-Fi'],
-    maxGuests: 12,
+    capacity: 12,
     imageIds: ['studio-8-1', 'studio-8-2'],
-    checkInInstructions: 'Access through the main building lobby. Take the elevator to the penthouse level and follow signs for rooftop access. Host will meet you there.'
+    website: 'https://example.com',
+    contactEmail: 'events@skylinestudio.com',
   }
 ];
 
@@ -150,29 +158,23 @@ export const localRecommendations = [
 
 export const faqs: FAQItem[] = [
   {
-    question: 'What is your cancellation policy?',
-    answer: 'We offer a full refund for cancellations made within 48 hours of booking, if the check-in date is at least 14 days away. 50% refund for cancellations made at least 7 days before check-in. No refunds for cancellations made within 7 days of check-in.'
+    question: 'What is Toronto Photo Studios?',
+    answer: 'We are an open directory and community hub for photo studios in Toronto. Our mission is to connect creators, brands, and studios to make content creation seamless.'
   },
   {
-    question: 'Are pets allowed?',
-    answer: 'Pets are allowed in some of our designated RVs for an additional fee. Unfortunately, our rooms are not pet-friendly at this time to accommodate guests with allergies. Please check the listing details for pet information.'
+    question: 'How do I book a studio?',
+    answer: 'You can contact the studio directly using the website or email links on their respective pages. We do not handle bookings or charge any fees. We believe in direct communication!'
   },
   {
-    question: 'What do I need to rent an RV?',
-    answer: 'You need to be at least 25 years old, have a valid driver\'s license, and provide proof of insurance that covers rental vehicles. For larger RVs, some experience in driving large vehicles is recommended.'
+    question: 'How do I list my studio?',
+    answer: 'Click the "Add Your Studio" button in the header to create an account and submit your studio for review. Our team will verify your submission before it goes live.'
   },
   {
-    question: 'Is there Wi-Fi?',
-    answer: 'Our room accommodations include complimentary Wi-Fi. Our RVs are not equipped with Wi-Fi, as they are intended for exploring remote areas. Many campsites offer Wi-Fi for a fee.'
+    question: 'Is it free to list my studio?',
+    answer: 'Yes, it is completely free to list your studio on our platform.'
   },
   {
-    question: 'What are the check-in and check-out times?',
-    answer: 'For rooms, check-in is typically after 3 PM and check-out is before 11 AM. For RVs, pickup is usually at 2 PM and drop-off is at 11 AM. Please refer to your booking confirmation for specific times.'
-  },
-  {
-    question: 'What is included in the airport pickup service?',
-    answer: 'Our airport pickup service, included in our packages, transports you from Calgary International Airport (YYC) to your accommodation or RV pickup point. It also includes a stop at a local supermarket for you to stock up on supplies for your trip.'
+    question: 'What is the AI Planner?',
+    answer: 'The AI Planner is a tool we\'re developing to help brands and creators generate content plans and discover trends within the Toronto creative scene. Stay tuned for updates!'
   }
 ];
-
-    

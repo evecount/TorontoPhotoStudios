@@ -12,7 +12,7 @@ export default function StudiosPage() {
 
   const filteredListings = listings.filter(listing => {
     // For now, we only filter by capacity since we don't have availability data
-    return listing.maxGuests >= capacity;
+    return listing.capacity >= capacity;
   });
 
   return (
@@ -39,5 +39,3 @@ export default function StudiosPage() {
     </div>
   );
 }
-
-    

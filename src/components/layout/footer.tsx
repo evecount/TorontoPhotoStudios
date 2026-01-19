@@ -13,15 +13,15 @@ export default function Footer() {
               <Camera className="h-8 w-8 text-primary" />
               <span className="text-xl font-bold font-headline">Toronto Photo Studios</span>
             </Link>
-            <p className="text-muted-foreground">The AI-powered platform for creators and brands to produce stunning content, seamlessly.</p>
+            <p className="text-muted-foreground">An open directory and community for Toronto's top photo studios, creators, and brands.</p>
           </div>
 
           <div>
             <h4 className="font-headline font-semibold">Explore</h4>
             <ul className="mt-4 space-y-2">
               <li><Link href="/studios" className="text-muted-foreground hover:text-primary">Studios</Link></li>
-              <li><Link href="/creators" className="text-muted-foreground hover:text-primary">Creators</Link></li>
-              <li><Link href="/gigs" className="text-muted-foreground hover:text-primary">Gigs</Link></li>
+              <li><Link href="/about" className="text-muted-foreground hover:text-primary">About</Link></li>
+              <li><Link href="/planner" className="text-muted-foreground hover:text-primary">AI Planner</Link></li>
               <li><Link href="/faq" className="text-muted-foreground hover:text-primary">FAQ</Link></li>
             </ul>
           </div>
@@ -29,8 +29,7 @@ export default function Footer() {
           <div>
             <h4 className="font-headline font-semibold">Community</h4>
             <ul className="mt-4 space-y-2">
-                <li><Link href="/brands" className="text-muted-foreground hover:text-primary">For Brands</Link></li>
-                <li><Link href="/creators/join" className="text-muted-foreground hover:text-primary">Become a Creator</Link></li>
+              <li><Link href="/login" className="text-muted-foreground hover:text-primary">Add Your Studio</Link></li>
               <li><Link href="#" className="text-muted-foreground hover:text-primary">Terms & Conditions</Link></li>
               <li><Link href="#" className="text-muted-foreground hover:text-primary">Privacy Policy</Link></li>
             </ul>
@@ -38,7 +37,7 @@ export default function Footer() {
 
           <div>
             <h4 className="font-headline font-semibold">Newsletter</h4>
-            <p className="mt-4 text-muted-foreground">Get updates on new gigs and featured creators.</p>
+            <p className="mt-4 text-muted-foreground">Get updates on new studios and community events.</p>
             <form className="mt-4 flex gap-2">
               <Input type="email" placeholder="Enter your email" className="bg-background" />
               <Button type="submit" className="bg-accent text-accent-foreground hover:bg-accent/90">Subscribe</Button>

@@ -5,8 +5,9 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
 import { Separator } from '@/components/ui/separator';
-import { Check } from 'lucide-react';
-import BookingWidget from '@/components/listings/booking-widget';
+import { Check, Mail, Globe, Phone } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import Link from 'next/link';
 
 export function generateStaticParams() {
   return listings.map((listing) => ({
@@ -54,7 +55,7 @@ export default function ListingDetailPage({ params }: { params: { id: string } }
           <Separator className="my-8" />
 
           <h2 className="font-headline text-2xl font-semibold">About this {listing.type}</h2>
-          <p className="mt-4 text-foreground/80">{listing.description}</p>
+          <p className="mt-4 text-foreground/80 whitespace-pre-line">{listing.description}</p>
           
           <Separator className="my-8" />
           
@@ -73,22 +74,44 @@ export default function ListingDetailPage({ params }: { params: { id: string } }
                 </ul>
             </CardContent>
           </Card>
-
-          <Separator className="my-8" />
-
-          <Card>
-            <CardHeader>
-                <CardTitle className="font-headline text-2xl">Check-in Instructions</CardTitle>
-            </CardHeader>
-            <CardContent>
-                <p className="text-foreground/80">{listing.checkInInstructions}</p>
-            </CardContent>
-          </Card>
         </div>
         
         <div className="lg:col-span-1">
           <div className="sticky top-24">
-            <BookingWidget listing={listing} />
+            <Card className="shadow-xl">
+              <CardHeader>
+                <CardTitle className="font-headline text-2xl">Contact & Booking</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                 <p className="text-2xl font-bold">
+                  ${listing.pricePerDay} <span className="text-base font-normal text-muted-foreground">/ day</span>
+                </p>
+                <p className="text-muted-foreground">
+                  Contact the studio directly to book or inquire.
+                </p>
+                <div className="space-y-3">
+                  {listing.website && (
+                    <Button asChild variant="outline" className="w-full">
+                        <Link href={listing.website} target="_blank" rel="noopener noreferrer">
+                          <Globe className="mr-2 h-4 w-4" /> Visit Website
+                        </Link>
+                    </Button>
+                  )}
+                  {listing.contactEmail && (
+                    <Button asChild className="w-full">
+                       <Link href={`mailto:${listing.contactEmail}`}>
+                        <Mail className="mr-2 h-4 w-4" /> Email Studio
+                      </Link>
+                    </Button>
+                  )}
+                </div>
+              </CardContent>
+              <CardFooter>
+                 <p className="text-xs text-muted-foreground">
+                  Mention Toronto Photo Studios when you get in touch!
+                 </p>
+              </CardFooter>
+            </Card>
           </div>
         </div>
       </div>

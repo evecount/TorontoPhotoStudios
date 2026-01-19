@@ -79,5 +79,3 @@ export default function FilterBar({ dateRange, onDateChange, capacity, onCapacit
     </div>
   );
 }
-
-    

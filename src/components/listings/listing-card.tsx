@@ -25,7 +25,7 @@ export default function ListingCard({ listing }: ListingCardProps) {
               data-ai-hint={image.imageHint}
             />
           )}
-           <div className="absolute top-2 right-2 bg-background/80 text-foreground px-3 py-1 rounded-full text-sm font-semibold">${listing.pricePerNight}/day</div>
+           <div className="absolute top-2 right-2 bg-background/80 text-foreground px-3 py-1 rounded-full text-sm font-semibold">${listing.pricePerDay}/day</div>
         </div>
       </Link>
       <CardHeader>
@@ -45,7 +45,7 @@ export default function ListingCard({ listing }: ListingCardProps) {
       <CardFooter className="flex justify-between items-center text-sm text-muted-foreground border-t pt-4">
         <div className="flex items-center gap-1">
           <Users className="h-4 w-4" />
-          <span>{listing.maxGuests} Capacity</span>
+          <span>{listing.capacity} Capacity</span>
         </div>
         <div className="flex items-center gap-1">
           <Camera className="h-4 w-4" />

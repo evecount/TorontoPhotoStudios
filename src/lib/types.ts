@@ -5,12 +5,13 @@ export interface Listing {
   title: string;
   type: ListingType;
   description: string;
-  pricePerNight: number;
+  pricePerDay: number;
   location: string;
   amenities: string[];
-  maxGuests: number;
+  capacity: number;
   imageIds: string[];
-  checkInInstructions: string;
+  website?: string;
+  contactEmail?: string;
 }
 
 export interface Package {

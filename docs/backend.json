@@ -4,7 +4,7 @@
       "$schema": "http://json-schema.org/draft-07/schema#",
       "title": "User",
       "type": "object",
-      "description": "Represents a user of the platform, who can be a creator, a brand, or an admin.",
+      "description": "Represents a user of the platform, who can be a studio owner or an admin.",
       "properties": {
         "id": {
           "type": "string",
@@ -13,7 +13,7 @@
         "role": {
           "type": "string",
           "description": "The primary role of the user.",
-          "enum": ["creator", "brand", "admin"]
+          "enum": ["studio_owner", "admin"]
         },
         "email": {
           "type": "string",
@@ -32,65 +32,6 @@
       },
       "required": ["id", "role", "email", "displayName"]
     },
-    "CreatorProfile": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
-        "title": "CreatorProfile",
-        "type": "object",
-        "description": "Detailed profile for a creator, linked to a User.",
-        "properties": {
-            "userId": {
-                "type": "string",
-                "description": "Reference to the User ID."
-            },
-            "specialties": {
-                "type": "array",
-                "description": "Areas of expertise for the creator.",
-                "items": {
-                    "type": "string",
-                    "enum": ["photographer", "makeup_artist", "model", "stylist"]
-                }
-            },
-            "portfolio": {
-                "type": "array",
-                "description": "Links to portfolio work.",
-                "items": {
-                    "type": "string",
-                    "format": "uri"
-                }
-            },
-            "bio": {
-                "type": "string",
-                "description": "A short biography of the creator."
-            }
-        },
-        "required": ["userId", "specialties"]
-    },
-    "BrandProfile": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
-        "title": "BrandProfile",
-        "type": "object",
-        "description": "Profile for a brand, linked to a User.",
-        "properties": {
-            "userId": {
-                "type": "string",
-                "description": "Reference to the User ID."
-            },
-            "companyName": {
-                "type": "string",
-                "description": "The legal name of the brand/company."
-            },
-            "website": {
-                "type": "string",
-                "description": "The brand's official website.",
-                "format": "uri"
-            },
-            "industry": {
-                "type": "string",
-                "description": "The industry the brand operates in (e.g., Fashion, Beauty, Tech)."
-            }
-        },
-        "required": ["userId", "companyName"]
-    },
     "Studio": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "title": "Studio",
@@ -98,60 +39,18 @@
       "description": "Represents a photo studio available for booking.",
       "properties": {
         "id": { "type": "string" },
+        "ownerId": { "type": "string", "description": "The user ID of the studio owner."},
         "name": { "type": "string" },
         "description": { "type": "string" },
         "address": { "type": "string" },
-        "pricePerHour": { "type": "number" },
+        "website": { "type": "string", "format": "uri" },
+        "contactEmail": { "type": "string", "format": "email" },
+        "pricePerDay": { "type": "number" },
         "amenities": { "type": "array", "items": { "type": "string" } },
-        "photos": { "type": "array", "items": { "type": "string", "format": "uri" } }
+        "photos": { "type": "array", "items": { "type": "string", "format": "uri" } },
+        "capacity": { "type": "number" }
       },
-      "required": ["id", "name", "address", "pricePerHour"]
-    },
-    "Service": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "Service",
-      "type": "object",
-      "description": "Represents a service offered by a creator (e.g., makeup, styling).",
-       "properties": {
-        "id": { "type": "string" },
-        "creatorId": { "type": "string", "description": "Reference to the creator User ID."},
-        "title": { "type": "string" },
-        "description": { "type": "string" },
-        "price": { "type": "number" }
-      },
-      "required": ["id", "creatorId", "title", "price"]
-    },
-    "Gig": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "Gig",
-      "type": "object",
-      "description": "Represents a scheduled shoot or project.",
-      "properties": {
-        "id": { "type": "string" },
-        "brandId": { "type": "string", "description": "Reference to the brand User ID."},
-        "creatorIds": { "type": "array", "items": { "type": "string" } },
-        "studioId": { "type": "string" },
-        "serviceIds": { "type": "array", "items": { "type": "string" } },
-        "contentPlanId": { "type": "string" },
-        "shootDate": { "type": "string", "format": "date-time" },
-        "status": { "type": "string", "enum": ["pending", "confirmed", "completed", "cancelled"] }
-      },
-      "required": ["id", "brandId", "creatorIds", "shootDate", "status"]
-    },
-    "ContentPlan": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
-        "title": "ContentPlan",
-        "type": "object",
-        "description": "An AI-generated plan for a brand's content shoot.",
-        "properties": {
-            "id": { "type": "string" },
-            "brandId": { "type": "string" },
-            "brief": { "type": "string", "description": "The initial brief from the brand." },
-            "generatedPlan": { "type": "string", "description": "The AI-generated schedule, shot list, and creative direction." },
-            "suggestedCreators": { "type": "array", "items": { "type": "string"} },
-            "suggestedStudios": { "type": "array", "items": { "type": "string"} }
-        },
-        "required": ["id", "brandId", "brief", "generatedPlan"]
+      "required": ["id", "ownerId", "name", "address", "pricePerDay"]
     }
   },
   "auth": {
@@ -164,28 +63,8 @@
         "definition": { "schema": { "$ref": "#/entities/User" } }
       },
       {
-        "path": "/creator_profiles/{userId}",
-        "definition": { "schema": { "$ref": "#/entities/CreatorProfile" } }
-      },
-      {
-        "path": "/brand_profiles/{userId}",
-        "definition": { "schema": { "$ref": "#/entities/BrandProfile" } }
-      },
-      {
         "path": "/studios/{studioId}",
         "definition": { "schema": { "$ref": "#/entities/Studio" } }
-      },
-      {
-        "path": "/services/{serviceId}",
-        "definition": { "schema": { "$ref": "#/entities/Service" } }
-      },
-      {
-        "path": "/gigs/{gigId}",
-        "definition": { "schema": { "$ref": "#/entities/Gig" } }
-      },
-      {
-        "path": "/content_plans/{planId}",
-        "definition": { "schema": { "$ref": "#/entities/ContentPlan" } }
       }
     ]
   }
