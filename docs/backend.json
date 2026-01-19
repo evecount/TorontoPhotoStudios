@@ -1,3 +1,4 @@
+
 {
   "entities": {
     "User": {
@@ -49,7 +50,7 @@
         "capacity": { "type": "number" },
         "calendarUrls": {
             "type": "array",
-            "description": "A list of public calendar URLs (e.g., iCal, Google Calendar) for checking availability, each with a label to identify its source.",
+            "description": "A list of public calendar URLs (e.g., iCal, Google Calendar). This is the most critical piece of 'training' for the studio's AI agent, allowing it to know real-time availability and eventually enable autonomous booking.",
             "items": {
                 "type": "object",
                 "properties": {
