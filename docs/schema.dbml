@@ -1,61 +1,63 @@
-// docs/schema.dbml
-
-Table User {
-  id string [pk]
-  role string [note: 'The primary role of the user.']
-  email string [note: 'The user\'s email address.']
-  displayName string [note: 'The user\'s public display name.']
-  photoUrl string [note: 'URL for the user\'s profile picture.']
-  Note: 'Represents a user of the platform, who can be a creator, a client representative, or an admin.'
+Project "Toronto Photo Studios" {
+  database_type: 'Firestore'
+  note: 'This is a schema for the Firestore database of the Toronto Photo Studios platform.'
 }
 
-Table Studio {
+Table User as "users" {
+  id string [pk, note: "Firebase Auth UID"]
+  role string [note: "'creator', 'client', or 'admin'"]
+  email string [unique, not null]
+  displayName string
+  photoUrl string
+}
+
+Table Studio as "studios" {
   id string [pk]
-  ownerId string [note: 'The user ID of the owner (can be a creator or a client).']
+  ownerId string [ref: > User.id]
   name string
   description string
   address string
   website string
   contactEmail string
   pricePerDay number
-  amenities string[]
-  photos string[]
+  amenities array
+  photos array
   capacity number
-  Note: 'Represents a photo studio available for booking.'
 }
-Ref: Studio.ownerId > User.id
 
-Table CreatorProfile {
-  userId string [pk]
-  headline string [note: 'A short, catchy headline for the creator.']
-  bio string [note: 'The creator\'s biography.']
-  specialty string
-  skills string[] [note: 'A list of the creator\'s skills.']
+Table CreatorProfile as "creator_profiles" {
+  userId string [pk, ref: > User.id]
+  headline string
+  bio string
+  specialty string [note: "Enum: Photographer, Videographer, Director, Producer, etc."]
+  skills array
   portfolioUrl string
-  rate string [note: 'The creator\'s rate (e.g., per hour, per day, per project).']
-  Note: 'A public profile for a creator, acting as their \'listing\'. These are the producers, planners, and artists who execute creative projects.'
+  rate string
 }
-Ref: CreatorProfile.userId > User.id
 
-Table ClientProfile {
-  userId string [pk]
+Table ClientProfile as "client_profiles" {
+  userId string [pk, ref: > User.id]
   clientName string
   clientWebsite string
-  clientLogoUrl string
   about string
-  Note: 'A private profile for a client (e.g., a brand, agency, or company). Not publicly listable.'
+  clientLogoUrl string
+  note: "Client profiles are private and not publicly listable. Access is granted on a per-creator basis via the `visibleTo` sub-collection."
 }
-Ref: ClientProfile.userId > User.id
 
-Table Gig {
+Table VisibilityGrant as "visibleTo" {
+    client_id string [pk, ref: > ClientProfile.userId]
+    creator_id string [pk, ref: > User.id]
+    grantedAt timestamp
+    note: "Sub-collection of ClientProfile. Represents a client granting a creator access to their profile."
+}
+
+Table Gig as "gigs" {
   id string [pk]
-  clientId string [note: 'The user ID of the client that posted the gig.']
+  clientId string [ref: > User.id, note: "Refers to a user with the 'client' role"]
   title string
   description string
   deliverables string
   budget number
-  requiredSkills string[]
-  status string
-  Note: 'A job or project posting by a client, which is a form of listing.'
+  requiredSkills array
+  status string [note: "'open', 'in_progress', 'closed'"]
 }
-Ref: Gig.clientId > User.id

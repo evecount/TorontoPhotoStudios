@@ -93,7 +93,7 @@
     "ClientProfile": {
         "title": "Client Profile",
         "type": "object",
-        "description": "A public profile for a client (e.g., a brand, agency, or company).",
+        "description": "A private profile for a client (e.g., an agency or company). Not publicly listable.",
         "properties": {
             "userId": { "type": "string", "description": "The ID of the primary user managing this client profile." },
             "clientName": { "type": "string" },
@@ -118,6 +118,19 @@
             "status": { "type": "string", "enum": ["open", "in_progress", "closed"] }
         },
         "required": ["id", "clientId", "title", "description", "budget"]
+    },
+    "VisibilityGrant": {
+      "title": "Visibility Grant",
+      "type": "object",
+      "description": "A record indicating that a client has granted a creator permission to view their profile.",
+      "properties": {
+        "grantedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp of when access was granted."
+        }
+      },
+      "required": ["grantedAt"]
     }
   },
   "auth": {
@@ -140,6 +153,10 @@
       {
         "path": "/client-profiles/{userId}",
         "definition": { "schema": { "$ref": "#/entities/ClientProfile" } }
+      },
+      {
+        "path": "/client-profiles/{userId}/visibleTo/{creatorId}",
+        "definition": { "schema": { "$ref": "#/entities/VisibilityGrant" } }
       },
       {
         "path": "/gigs/{gigId}",

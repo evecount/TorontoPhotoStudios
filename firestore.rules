@@ -42,10 +42,20 @@ service cloud.firestore {
     }
 
     match /client-profiles/{userId} {
-        allow get: if isSignedIn();
+        function isGrantedAccess(clientId) {
+          return exists(/databases/$(database)/documents/client-profiles/$(clientId)/visibleTo/$(request.auth.uid));
+        }
+
+        allow get: if isOwner(userId) || (isSignedIn() && isGrantedAccess(userId));
         allow list: if false;
         allow create, update: if isOwner(userId);
         allow delete: if false;
+
+        match /visibleTo/{creatorId} {
+          allow read, list: if isOwner(userId);
+          allow create, delete: if isOwner(userId);
+          allow update: if false;
+        }
     }
 
     match /gigs/{gigId} {
