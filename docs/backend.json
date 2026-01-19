@@ -47,10 +47,24 @@
         "amenities": { "type": "array", "items": { "type": "string" } },
         "photos": { "type": "array", "items": { "type": "string", "format": "uri" } },
         "capacity": { "type": "number" },
-        "calendarUrl": {
-            "type": "string",
-            "format": "uri",
-            "description": "A URL to the studio's public calendar (e.g., iCal, Google Calendar) for checking availability."
+        "calendarUrls": {
+            "type": "array",
+            "description": "A list of public calendar URLs (e.g., iCal, Google Calendar) for checking availability, each with a label to identify its source.",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "label": {
+                        "type": "string",
+                        "description": "A label to identify the calendar's source (e.g., 'Direct Bookings', 'Giggster')."
+                    },
+                    "url": {
+                        "type": "string",
+                        "format": "uri",
+                        "description": "The URL of the public calendar feed."
+                    }
+                },
+                "required": ["label", "url"]
+            }
         }
       },
       "required": ["id", "ownerId", "name", "address", "pricePerDay"]
